@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F2F2F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>宝可梦属性相克 · 神兽速查 v1.2.1</title>
+<title>宝可梦属性相克 · 神兽速查 v1.3.0</title>
 <style>
   :root{
     --bg:#F2F2F7;
@@ -470,6 +470,182 @@
 
   footer{margin-top:28px;padding:0 6px;font-size:var(--fs-mini);line-height:1.75;color:var(--ink3)}
   footer b{color:var(--ink2);font-weight:600}
+
+  /* ================= 养成榜 v1.3 ================= */
+  .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .jump a{
+    display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:10px;
+    background:var(--card);box-shadow:var(--shadow);color:var(--ink3);text-decoration:none;
+    font-size:12.5px;font-weight:500;letter-spacing:.01em;-webkit-tap-highlight-color:transparent;
+    transition:transform .12s;
+  }
+  .jump a b{color:var(--ink);font-weight:600}
+  .jump a:active{transform:scale(.97)}
+
+  .bd{margin-top:clamp(28px,2.2vw,44px);scroll-margin-top:14px}
+  .eyebrow{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.16em;
+    color:var(--ink3);margin-bottom:9px;
+  }
+  .bd-head .h2{margin-bottom:0}
+  .bd-lede{margin:10px 0 0;max-width:66ch;font-size:var(--fs-note);line-height:1.72;color:var(--ink2)}
+  .bd-lede b{color:var(--ink);font-weight:600}
+
+  .bd-tabs{
+    display:flex;gap:4px;padding:4px;margin:clamp(14px,1.2vw,20px) 0 clamp(14px,1.2vw,18px);
+    border-radius:16px;background:var(--track);overflow-x:auto;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .bd-tabs::-webkit-scrollbar{display:none}
+  .bd-tab{
+    flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    height:44px;padding:0 clamp(12px,1.2vw,20px);border:0;border-radius:12px;background:transparent;
+    font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap;
+    transition:background .18s,color .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent;
+  }
+  .bd-tab .k{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .bd-tab .cnt{
+    font-size:10.5px;font-weight:600;color:var(--ink3);background:rgba(0,0,0,.055);
+    padding:1px 5px;border-radius:5px;font-variant-numeric:tabular-nums;
+  }
+  @media (prefers-color-scheme: dark){ .bd-tab .cnt{background:rgba(255,255,255,.09)} }
+  .bd-tab.on{background:var(--pill);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.10)}
+  .bd-tab.on .k,.bd-tab.on .cnt{color:var(--blue-t)}
+  .bd-tab:active{transform:scale(.985)}
+  @media (min-width:1100px){ .bd-tabs{max-width:620px} }
+  .bd-pane[hidden]{display:none}
+  .bd-read{margin:0 0 14px;font-size:12.5px;line-height:1.72;color:var(--ink3)}
+  .bd-read b{color:var(--ink2);font-weight:700}
+
+  /* 稀有养成 · 三组卡片 */
+  .g-group + .g-group{margin-top:clamp(20px,1.7vw,30px)}
+  .g-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .g-h .idx{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .g-h .bar{width:22px;height:3px;border-radius:99px;background:var(--ac);flex:none}
+  .g-h h3{margin:0;font-size:clamp(16.5px,1.3vw,20px);font-weight:700;letter-spacing:-.02em}
+  .g-h .en{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+  .g-h .n{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--ink3)}
+  .g-d{margin:6px 0 12px;font-size:12.5px;line-height:1.68;color:var(--ink2)}
+
+  .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:8px}
+  .rc{
+    position:relative;background:var(--card);border-radius:14px;padding:13px 14px 12px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .rc::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ac);opacity:.9}
+  .rc.top{box-shadow:inset 0 0 0 1.5px var(--acs), var(--shadow)}
+  .rc-top{display:flex;align-items:flex-start;gap:9px}
+  .rc-rk{
+    flex:none;width:15px;padding-top:3px;font-size:11px;font-weight:700;line-height:1.2;
+    color:var(--ink3);font-variant-numeric:tabular-nums;
+  }
+  .rc.top .rc-rk{color:var(--acd)}
+  .rc-id{min-width:0;flex:1}
+  .rc-nm{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .rc-tp{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+  .rc-pt{flex:none;display:flex;align-items:baseline;gap:2px}
+  .rc-pt b{font-size:20px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .rc-pt i{font-style:normal;font-size:9.5px;color:var(--ink3)}
+  .rc-bar{height:4px;border-radius:99px;background:var(--track);margin-top:11px;overflow:hidden}
+  .rc-bar i{display:block;height:100%;border-radius:99px;background:var(--ac);opacity:.9}
+
+  /* 传说宝石 · 分级轨道 */
+  .gem-wrap{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .tier{
+    display:flex;border-top:1px solid var(--line);
+    background:linear-gradient(90deg,var(--tws),rgba(0,0,0,0) 46%);
+  }
+  .tier:first-child{border-top:0}
+  .tier-rail{
+    flex:none;width:clamp(106px,9vw,152px);padding:14px 10px 14px 15px;
+    display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--tc);
+  }
+  .tl{font-size:clamp(24px,2.2vw,32px);font-weight:800;line-height:1;letter-spacing:-.05em;color:var(--tcd)}
+  .tn{font-size:12px;font-weight:600;line-height:1.35;color:var(--ink2);margin-top:5px}
+  .tc-n{font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .tier-body{flex:1;min-width:0;padding:13px 14px 15px}
+  .gem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+  .gm{background:var(--track);border-radius:11px;padding:9px 10px}
+  .gm-nm{font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .gm-v{font-size:10.5px;font-weight:500;color:var(--ink3);margin-left:3px}
+  .gm-tp{display:flex;gap:3px;margin-top:5px;flex-wrap:wrap}
+
+  /* 地下探险 · 六主题 */
+  .ug-grid{display:grid;gap:10px}
+  @media (min-width:900px){ .ug-grid{grid-template-columns:1fr 1fr;gap:12px} }
+  .ug{
+    position:relative;background:var(--card);border-radius:18px;box-shadow:var(--shadow);
+    overflow:hidden;padding-bottom:8px;
+  }
+  .ug::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
+  .ug-h{display:flex;align-items:center;gap:11px;padding:14px 14px 10px 16px}
+  .ug-ic{
+    width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:var(--acs);color:var(--acd);
+  }
+  .ug-ic svg{width:19px;height:19px;display:block}
+  .ug-nm{font-size:16.5px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+  .ug-nm i{
+    font-style:normal;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink3);margin-left:6px;
+  }
+  .ug-foe{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:wrap}
+  .foe-lab{font-size:10px;color:var(--ink3);letter-spacing:.06em}
+  .ug-body{display:grid;gap:12px;padding:2px 14px 2px 16px}
+  .ug-lab{
+    display:flex;align-items:center;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--line);
+    font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--ink3);
+  }
+  .ug-lab em{
+    font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.02em;
+    color:var(--acd);background:var(--acs);padding:1px 5px;border-radius:4px;
+  }
+  .ur{display:flex;align-items:center;gap:7px;padding:7px 0}
+  .ur + .ur{border-top:1px solid var(--line)}
+  .ur-rk{flex:none;width:11px;font-size:10.5px;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .ur.t1 .ur-rk{color:var(--acd);font-weight:700}
+  .ur-nm{
+    min-width:0;font-size:15px;font-weight:600;letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .ur-var{flex:none;font-size:10px;font-weight:500;color:var(--ink3)}
+  .ur-tp{display:flex;gap:3px;flex:none;margin-left:auto}
+  .ur-v{
+    flex:none;margin-left:8px;font-size:15px;font-weight:700;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+  }
+  .ur-v i{font-style:normal;font-size:9.5px;font-weight:500;color:var(--ink3);margin-left:2px}
+  .ur-v.best{color:var(--acd)}
+
+  @media (max-width:560px){
+    .tier{flex-direction:column;background:none}
+    .tier-rail{
+      width:auto;flex-direction:row;align-items:center;gap:9px;border-left:3px solid var(--tc);
+      border-bottom:1px solid var(--line);padding:10px 14px 10px 13px;
+    }
+    .tl{font-size:22px}
+    .tn{margin-top:0;font-size:12px}
+    .tc-n{margin-left:auto}
+    .tier-body{padding:12px 12px 14px}
+    .gem-grid{grid-template-columns:1fr 1fr;gap:5px}
+    .gm-nm{font-size:14px}
+    .g-h .en{display:none}
+    .g-h .n{margin-left:auto}
+    .bd-tab .cnt{display:none}
+    .ur-tp{display:none}
+    .ur-v{margin-left:auto}
+    .ur-nm{font-size:15px}
+  }
+  @media (max-width:380px){
+    .g-grid{grid-template-columns:1fr}
+    .rc-nm{font-size:15px}
+  }
+  @media (min-width:1280px){
+    .rc-nm{font-size:16px}
+    .gm-nm{font-size:15px}
+    .ur-nm{font-size:15px}
+    .ur{padding:6.5px 0}
+  }
 </style>
 </head>
 <body>
@@ -489,10 +665,16 @@
         <circle cx="24" cy="24" r="6.6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2.4"/>
       </svg>
       <span class="tag">Type Chart</span>
-      <span class="vchip" id="verChip">v1.2.1</span>
+      <span class="vchip" id="verChip">v1.3.0</span>
     </div>
     <h1>属性相克</h1>
     <p class="lede">18 种属性，<b id="dexCount">48 只传说与幻兽</b>。点一只神兽，直接看它怕什么；再让旁边替你挑 6 只最能打它的。</p>
+    <nav class="jump" aria-label="页面跳转">
+      <a href="#panel"><b>相克</b>工具</a>
+      <a href="#dex"><b>神兽</b>图鉴</a>
+      <a href="#combosSec"><b>防御</b>互补</a>
+      <a href="#builds"><b>养成</b>榜</a>
+    </nav>
   </header>
 
   <div class="work">
@@ -546,12 +728,34 @@
     </section>
   </div>
 
-  <section class="section">
+  <section class="section" id="combosSec">
     <h2 class="h2">防御互补<span>进攻方最难打穿的组合 · 点卡片可回上方看完整弱点</span></h2>
     <p class="note">作为进攻方，这 10 组最难打穿：一种属性的弱点恰好被另一种属性抵抗或免疫。筛选标准是<b>没有 4× 死角、弱点不超过 2 个</b>，再按免疫与抗性排序。</p>
     <div class="combos" id="combos"></div>
     <div class="caveat">
       <b>小心 4× 死角。</b>有些组合能互免，但会把同一个弱点叠加成 4 倍：水／地面怕草、地面／飞行怕冰、虫／钢与草／钢怕火、火／钢怕地面。互补的前提是弱点不能撞在一起。
+    </div>
+  </section>
+
+  <section class="section bd" id="builds">
+    <div class="bd-head">
+      <span class="eyebrow">Build Guide · v0.5.161</span>
+      <h2 class="h2">养成榜<span>稀有池 · 传说宝石 · 地下探险，三张榜合成一套投资顺序</span></h2>
+      <p class="bd-lede">这不是图鉴，是<b>资源有限时先练谁</b>。原榜把 304 只可参战宝可梦丢进同一套战斗引擎反复模拟：每队 6 个精英名额里只有 <b>1 个</b>能放传说，其余 5 个全靠稀有与非稀有；宝石榜则把每只传说单独拉到 ★5 重跑同一批种子。我把它拆成三个板块，属性和配色沿用上面的 18 色体系。</p>
+    </div>
+
+    <div class="bd-tabs" role="tablist" aria-label="养成榜分类">
+      <button class="bd-tab on" data-bd="rare" role="tab" aria-selected="true"><span class="k">01</span>稀有养成<span class="cnt">26</span></button>
+      <button class="bd-tab" data-bd="gem" role="tab" aria-selected="false"><span class="k">02</span>传说宝石<span class="cnt">79</span></button>
+      <button class="bd-tab" data-bd="under" role="tab" aria-selected="false"><span class="k">03</span>地下探险<span class="cnt">96</span></button>
+    </div>
+
+    <div class="bd-pane" id="bdRare" role="tabpanel" aria-label="稀有养成"></div>
+    <div class="bd-pane" id="bdGem" role="tabpanel" aria-label="传说宝石" hidden></div>
+    <div class="bd-pane" id="bdUnder" role="tabpanel" aria-label="地下探险" hidden></div>
+
+    <div class="caveat">
+      <b>数据来源</b>　榜单来自 <b>@destryyy</b> 的《Poké'Catch》<b>v0.5.161</b>（2026-11-24 更新，模拟构建 d8622a1fb3）：79 只可吃宝石的传说与形态、全部 Lv 100、Rank 0、非异色，用游戏自己的战斗引擎逐场模拟。宝可梦名称统一采用官方中文译名；本页只做排版与中文呈现，不是官方数据，养成顺序请结合自己服务器环境判断。
     </div>
   </section>
 
@@ -573,14 +777,15 @@
   </section>
 
   <footer>
-    <b id="footVer">版本 v1.2.1</b>　关都 / 城都 / 丰缘 / 神奥 / 合众，649 只全图鉴已入库；界面先呈现 48 只传说与幻兽、48 只稀有推荐池（共 96 只可被选为「我方最佳」）。<br>
+    <b id="footVer">版本 v1.3.0</b>　关都 / 城都 / 丰缘 / 神奥 / 合众，649 只全图鉴已入库；界面先呈现 48 只传说与幻兽、48 只稀有推荐池（共 96 只可被选为「我方最佳」）。<br>
     <b>倍率说明</b>　招式属性对防御属性的伤害倍率（第六世代及以后，18 属性含妖精），不含本系加成、特性、道具与天气。<br>
     <b>数据校对</b>　324 个倍率单元已与 PokeAPI（gen-vi 属性关系）逐格比对，全部一致；神兽与稀有的属性、种族值、中文名同样取自 PokeAPI。<br>
+    <b>养成榜</b>　稀有养成 / 传说宝石 / 地下探险三张榜取自 @destryyy《Poké'Catch》v0.5.161（2026-11-24 更新）的模拟结果，中文名按官方译名重新对过；属第三方攻略数据，非官方口径。<br>
     非官方粉丝作品，宝可梦名称采用官方中文译名，相关版权归任天堂 / Game Freak / The Pokémon Company 所有。
   </footer>
 </div>
 
-<script id="data">window.D = {"ver":"1.2.1","regions":["关都","城都","丰缘","神奥","合众"],"types":["一般","火","水","草","电","冰","格斗","毒","地面","飞行","超能力","虫","岩石","幽灵","龙","恶","钢","妖精"],"colors":{"一般":"#A8A77A","火":"#EE8130","水":"#6390F0","草":"#7AC74C","电":"#F7D02C","冰":"#96D9D6","格斗":"#C22E28","毒":"#A33EA1","地面":"#E2BF65","飞行":"#A98FF3","超能力":"#F95587","虫":"#A6B91A","岩石":"#B6A136","幽灵":"#735797","龙":"#6F35FC","恶":"#705746","钢":"#B7B7CE","妖精":"#D685AD"},"fg":{"一般":"#1D1D1F","火":"#1D1D1F","水":"#1D1D1F","草":"#1D1D1F","电":"#1D1D1F","冰":"#1D1D1F","格斗":"#FFFFFF","毒":"#FFFFFF","地面":"#1D1D1F","飞行":"#1D1D1F","超能力":"#1D1D1F","虫":"#1D1D1F","岩石":"#1D1D1F","幽灵":"#FFFFFF","龙":"#FFFFFF","恶":"#FFFFFF","钢":"#1D1D1F","妖精":"#1D1D1F"},"deep":{"一般":"#6A694D","火":"#9B541F","水":"#4666AA","草":"#46712B","电":"#796616","冰":"#4B6C6B","格斗":"#C22E28","毒":"#A13D9F","地面":"#786536","飞行":"#6E5D9E","超能力":"#B13C60","虫":"#626D0F","岩石":"#746723","幽灵":"#735797","龙":"#6F35FC","恶":"#705746","钢":"#666673","妖精":"#8B5670"},"light":{"一般":"#A8A77A","火":"#EE8130","水":"#6692F0","草":"#7AC74C","电":"#F7D02C","冰":"#96D9D6","格斗":"#D97B78","毒":"#C17EC0","地面":"#E2BF65","飞行":"#A98FF3","超能力":"#F95C8C","虫":"#A6B91A","岩石":"#B6A136","幽灵":"#A08DB8","龙":"#A37EFD","恶":"#A29287","钢":"#B7B7CE","妖精":"#D685AD"},"chart":{"一般":{"岩石":0.5,"钢":0.5,"幽灵":0},"火":{"草":2,"冰":2,"虫":2,"钢":2,"火":0.5,"水":0.5,"岩石":0.5,"龙":0.5},"水":{"火":2,"地面":2,"岩石":2,"水":0.5,"草":0.5,"龙":0.5},"草":{"水":2,"地面":2,"岩石":2,"火":0.5,"草":0.5,"毒":0.5,"飞行":0.5,"虫":0.5,"龙":0.5,"钢":0.5},"电":{"水":2,"飞行":2,"电":0.5,"草":0.5,"龙":0.5,"地面":0},"冰":{"草":2,"地面":2,"飞行":2,"龙":2,"火":0.5,"水":0.5,"冰":0.5,"钢":0.5},"格斗":{"一般":2,"冰":2,"岩石":2,"恶":2,"钢":2,"毒":0.5,"飞行":0.5,"超能力":0.5,"虫":0.5,"妖精":0.5,"幽灵":0},"毒":{"草":2,"妖精":2,"毒":0.5,"地面":0.5,"岩石":0.5,"幽灵":0.5,"钢":0},"地面":{"火":2,"电":2,"毒":2,"岩石":2,"钢":2,"草":0.5,"虫":0.5,"飞行":0},"飞行":{"草":2,"格斗":2,"虫":2,"电":0.5,"岩石":0.5,"钢":0.5},"超能力":{"格斗":2,"毒":2,"超能力":0.5,"钢":0.5,"恶":0},"虫":{"草":2,"超能力":2,"恶":2,"火":0.5,"格斗":0.5,"毒":0.5,"飞行":0.5,"幽灵":0.5,"钢":0.5,"妖精":0.5},"岩石":{"火":2,"冰":2,"飞行":2,"虫":2,"格斗":0.5,"地面":0.5,"钢":0.5},"幽灵":{"超能力":2,"幽灵":2,"恶":0.5,"一般":0},"龙":{"龙":2,"钢":0.5,"妖精":0},"恶":{"超能力":2,"幽灵":2,"格斗":0.5,"恶":0.5,"妖精":0.5},"钢":{"冰":2,"岩石":2,"妖精":2,"火":0.5,"水":0.5,"电":0.5,"钢":0.5},"妖精":{"格斗":2,"龙":2,"恶":2,"火":0.5,"毒":0.5,"钢":0.5}},"profiles":{"一般":{"weak":["格斗"],"res":[],"imm":[]},"火":{"weak":["水","地面","岩石"],"res":["火","草","冰","虫","钢","妖精"],"imm":[]},"水":{"weak":["草","电"],"res":["火","水","冰","钢"],"imm":[]},"草":{"weak":["火","冰","毒","飞行","虫"],"res":["水","草","电","地面"],"imm":[]},"电":{"weak":["地面"],"res":["电","飞行","钢"],"imm":[]},"冰":{"weak":["火","格斗","岩石","钢"],"res":["冰"],"imm":[]},"格斗":{"weak":["飞行","超能力","妖精"],"res":["虫","岩石","恶"],"imm":[]},"毒":{"weak":["地面","超能力"],"res":["草","格斗","毒","虫","妖精"],"imm":[]},"地面":{"weak":["水","草","冰"],"res":["毒","岩石"],"imm":[]},"飞行":{"weak":["电","冰","岩石"],"res":["草","格斗","虫"],"imm":[]},"超能力":{"weak":["虫","幽灵","恶"],"res":["格斗","超能力"],"imm":[]},"虫":{"weak":["火","飞行","岩石"],"res":["草","格斗","地面"],"imm":[]},"岩石":{"weak":["水","草","格斗","地面","钢"],"res":["一般","火","毒","飞行"],"imm":[]},"幽灵":{"weak":["幽灵","恶"],"res":["毒","虫"],"imm":[]},"龙":{"weak":["冰","龙","妖精"],"res":["火","水","草","电"],"imm":[]},"恶":{"weak":["格斗","虫","妖精"],"res":["幽灵","恶"],"imm":[]},"钢":{"weak":["火","格斗","地面"],"res":["一般","草","冰","飞行","超能力","虫","岩石","龙","钢","妖精"],"imm":[]},"妖精":{"weak":["毒","钢"],"res":["格斗","虫","恶"],"imm":[]}},"combos":[{"a":"钢","b":"妖精","weak":["火","地面"],"imm":["毒","龙"],"res":["一般","草","冰","飞行","超能力","虫","岩石","恶","妖精"],"why":"妖精用抵抗吃掉钢最怕的格斗，钢用免疫挡下妖精怕的毒，再用抵抗吃掉妖精怕的钢；只剩火与地面两个弱点。","mons":["玛机雅娜","钥圈儿","苍响（剑／盾）"],"mult":{"一般":0.5,"火":2,"草":0.5,"冰":0.5,"毒":0,"地面":2,"飞行":0.5,"超能力":0.5,"虫":0.25,"岩石":0.5,"龙":0.0,"恶":0.5,"妖精":0.5}},{"a":"幽灵","b":"恶","weak":["妖精"],"imm":["一般","格斗","超能力"],"res":["毒"],"why":"恶把幽灵怕的幽灵、恶两招顶回 1 倍，幽灵让恶怕的格斗彻底免疫、怕的虫减半；整表只剩妖精一个弱点。","mons":["花岩怪","勾魂眼（含Mega）"],"mult":{"一般":0,"格斗":0,"毒":0.5,"超能力":0,"妖精":2}},{"a":"飞行","b":"钢","weak":["火","电"],"imm":["毒","地面"],"res":["一般","草","飞行","超能力","虫","龙","钢","妖精"],"why":"钢吃掉飞行怕的冰与岩石，飞行让钢怕的地面变成完全免疫；只剩火与电。","mons":["盔甲鸟","钢铠鸦","铁火辉夜"],"mult":{"一般":0.5,"火":2,"草":0.25,"电":2,"毒":0,"地面":0,"飞行":0.5,"超能力":0.5,"虫":0.25,"龙":0.5,"钢":0.5,"妖精":0.5}},{"a":"龙","b":"钢","weak":["格斗","地面"],"imm":["毒"],"res":["一般","水","草","电","飞行","超能力","虫","岩石","钢"],"why":"钢替龙挡下冰、龙、妖精三个弱点，龙替钢挡下火；只剩格斗与地面，还免疫毒。","mons":["帝牙卢卡","铝钢龙","铝钢桥龙"],"mult":{"一般":0.5,"水":0.5,"草":0.25,"电":0.5,"格斗":2,"毒":0,"地面":2,"飞行":0.5,"超能力":0.5,"虫":0.5,"岩石":0.5,"钢":0.5}},{"a":"一般","b":"幽灵","weak":["恶"],"imm":["一般","格斗","幽灵"],"res":["毒","虫"],"why":"幽灵让一般怕的格斗归零，一般让幽灵怕的幽灵归零；只留一个恶弱点，另免疫一般、格斗、幽灵。","mons":["洗翠索罗亚克","洗翠索罗亚"],"mult":{"一般":0,"格斗":0,"毒":0.5,"虫":0.5,"幽灵":0,"恶":2}},{"a":"毒","b":"恶","weak":["地面"],"imm":["超能力"],"res":["草","毒","幽灵","恶"],"why":"毒把恶怕的格斗、虫、妖精全部减半，恶把毒怕的超能力变成免疫；只剩地面。","mons":["龙王蝎","坦克臭鼬"],"mult":{"草":0.5,"毒":0.5,"地面":2,"超能力":0,"幽灵":0.5,"恶":0.5}},{"a":"幽灵","b":"妖精","weak":["幽灵","钢"],"imm":["一般","格斗","龙"],"res":["虫"],"why":"妖精把幽灵怕的恶、毒顶回 1 倍，幽灵让妖精怕的幽灵归零；只剩钢与幽灵，免疫一般、格斗、龙。","mons":["谜拟丘"],"mult":{"一般":0,"格斗":0.0,"虫":0.25,"幽灵":2,"龙":0,"钢":2}},{"a":"电","b":"飞行","weak":["冰","岩石"],"imm":["地面"],"res":["草","格斗","飞行","虫","钢"],"why":"飞行让电怕的地面变成免疫，电把飞行怕的电顶回 1 倍；只剩冰与岩石。","mons":["闪电鸟","雷电云","电飞鼠"],"mult":{"草":0.5,"冰":2,"格斗":0.5,"地面":0,"飞行":0.5,"虫":0.5,"岩石":2,"钢":0.5}},{"a":"一般","b":"妖精","weak":["毒","钢"],"imm":["幽灵","龙"],"res":["虫","恶"],"why":"妖精替一般挡下格斗并免疫龙，一般替妖精挡下幽灵；只剩毒与钢。","mons":["胖丁","胖可丁","露力丽"],"mult":{"毒":2,"虫":0.5,"幽灵":0,"龙":0,"恶":0.5,"钢":2}},{"a":"水","b":"龙","weak":["龙","妖精"],"imm":[],"res":["火","水","钢"],"why":"龙把水怕的草、电顶回 1 倍，水把龙怕的冰顶回 1 倍；只剩龙与妖精。","mons":["帕路奇亚","鳃鱼龙"],"mult":{"火":0.25,"水":0.25,"龙":2,"钢":0.5,"妖精":2}}],"legends":[{"id":144,"name":"急冻鸟","region":"关都","tag":"legend","types":["冰","飞行"],"bst":580,"weak":["火","电","岩石","钢"],"imm":["地面"],"resCount":2,"four":["岩石"]},{"id":145,"name":"闪电鸟","region":"关都","tag":"legend","types":["电","飞行"],"bst":580,"weak":["冰","岩石"],"imm":["地面"],"resCount":5,"four":[]},{"id":146,"name":"火焰鸟","region":"关都","tag":"legend","types":["火","飞行"],"bst":580,"weak":["水","电","岩石"],"imm":["地面"],"resCount":6,"four":["岩石"]},{"id":150,"name":"超梦","region":"关都","tag":"legend","types":["超能力"],"bst":680,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":151,"name":"梦幻","region":"关都","tag":"myth","types":["超能力"],"bst":600,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":243,"name":"雷公","region":"城都","tag":"legend","types":["电"],"bst":580,"weak":["地面"],"imm":[],"resCount":3,"four":[]},{"id":244,"name":"炎帝","region":"城都","tag":"legend","types":["火"],"bst":580,"weak":["水","地面","岩石"],"imm":[],"resCount":6,"four":[]},{"id":245,"name":"水君","region":"城都","tag":"legend","types":["水"],"bst":580,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":249,"name":"洛奇亚","region":"城都","tag":"legend","types":["超能力","飞行"],"bst":680,"weak":["电","冰","岩石","幽灵","恶"],"imm":["地面"],"resCount":3,"four":[]},{"id":250,"name":"凤王","region":"城都","tag":"legend","types":["火","飞行"],"bst":680,"weak":["水","电","岩石"],"imm":["地面"],"resCount":6,"four":["岩石"]},{"id":251,"name":"时拉比","region":"城都","tag":"myth","types":["超能力","草"],"bst":600,"weak":["火","冰","毒","飞行","虫","幽灵","恶"],"imm":[],"resCount":6,"four":["虫"]},{"id":377,"name":"雷吉洛克","region":"丰缘","tag":"legend","types":["岩石"],"bst":580,"weak":["水","草","格斗","地面","钢"],"imm":[],"resCount":4,"four":[]},{"id":378,"name":"雷吉艾斯","region":"丰缘","tag":"legend","types":["冰"],"bst":580,"weak":["火","格斗","岩石","钢"],"imm":[],"resCount":1,"four":[]},{"id":379,"name":"雷吉斯奇鲁","region":"丰缘","tag":"legend","types":["钢"],"bst":580,"weak":["火","格斗","地面"],"imm":["毒"],"resCount":10,"four":[]},{"id":380,"name":"拉帝亚斯","region":"丰缘","tag":"legend","types":["龙","超能力"],"bst":600,"weak":["冰","虫","幽灵","龙","恶","妖精"],"imm":[],"resCount":6,"four":[]},{"id":381,"name":"拉帝欧斯","region":"丰缘","tag":"legend","types":["龙","超能力"],"bst":600,"weak":["冰","虫","幽灵","龙","恶","妖精"],"imm":[],"resCount":6,"four":[]},{"id":382,"name":"盖欧卡","region":"丰缘","tag":"legend","types":["水"],"bst":670,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":383,"name":"固拉多","region":"丰缘","tag":"legend","types":["地面"],"bst":670,"weak":["水","草","冰"],"imm":["电"],"resCount":2,"four":[]},{"id":384,"name":"烈空坐","region":"丰缘","tag":"legend","types":["龙","飞行"],"bst":680,"weak":["冰","岩石","龙","妖精"],"imm":["地面"],"resCount":5,"four":["冰"]},{"id":385,"name":"基拉祈","region":"丰缘","tag":"myth","types":["钢","超能力"],"bst":600,"weak":["火","地面","幽灵","恶"],"imm":["毒"],"resCount":9,"four":[]},{"id":386,"name":"代欧奇希斯","region":"丰缘","tag":"myth","types":["超能力"],"bst":600,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":480,"name":"由克希","region":"神奥","tag":"legend","types":["超能力"],"bst":580,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":481,"name":"艾姆利多","region":"神奥","tag":"legend","types":["超能力"],"bst":580,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":482,"name":"亚克诺姆","region":"神奥","tag":"legend","types":["超能力"],"bst":580,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":483,"name":"帝牙卢卡","region":"神奥","tag":"legend","types":["钢","龙"],"bst":680,"weak":["格斗","地面"],"imm":["毒"],"resCount":9,"four":[]},{"id":484,"name":"帕路奇亚","region":"神奥","tag":"legend","types":["水","龙"],"bst":680,"weak":["龙","妖精"],"imm":[],"resCount":3,"four":[]},{"id":485,"name":"席多蓝恩","region":"神奥","tag":"legend","types":["火","钢"],"bst":600,"weak":["水","格斗","地面"],"imm":["毒"],"resCount":9,"four":["地面"]},{"id":486,"name":"雷吉奇卡斯","region":"神奥","tag":"legend","types":["一般"],"bst":670,"weak":["格斗"],"imm":["幽灵"],"resCount":0,"four":[]},{"id":487,"name":"骑拉帝纳","region":"神奥","tag":"legend","types":["幽灵","龙"],"bst":680,"weak":["冰","幽灵","龙","恶","妖精"],"imm":["一般","格斗"],"resCount":6,"four":[]},{"id":488,"name":"克雷色利亚","region":"神奥","tag":"legend","types":["超能力"],"bst":580,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":489,"name":"霏欧纳","region":"神奥","tag":"myth","types":["水"],"bst":480,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":490,"name":"玛纳霏","region":"神奥","tag":"myth","types":["水"],"bst":600,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":491,"name":"达克莱伊","region":"神奥","tag":"myth","types":["恶"],"bst":600,"weak":["格斗","虫","妖精"],"imm":["超能力"],"resCount":2,"four":[]},{"id":492,"name":"谢米","region":"神奥","tag":"myth","types":["草"],"bst":600,"weak":["火","冰","毒","飞行","虫"],"imm":[],"resCount":4,"four":[]},{"id":493,"name":"阿尔宙斯","region":"神奥","tag":"myth","types":["一般"],"bst":720,"weak":["格斗"],"imm":["幽灵"],"resCount":0,"four":[]},{"id":494,"name":"比克提尼","region":"合众","tag":"myth","types":["超能力","火"],"bst":600,"weak":["水","地面","岩石","幽灵","恶"],"imm":[],"resCount":7,"four":[]},{"id":638,"name":"勾帕路翁","region":"合众","tag":"legend","types":["钢","格斗"],"bst":580,"weak":["火","格斗","地面"],"imm":["毒"],"resCount":8,"four":[]},{"id":639,"name":"代拉基翁","region":"合众","tag":"legend","types":["岩石","格斗"],"bst":580,"weak":["水","草","格斗","地面","超能力","钢","妖精"],"imm":[],"resCount":6,"four":[]},{"id":640,"name":"毕力吉翁","region":"合众","tag":"legend","types":["草","格斗"],"bst":580,"weak":["火","冰","毒","飞行","超能力","妖精"],"imm":[],"resCount":6,"four":["飞行"]},{"id":641,"name":"龙卷云","region":"合众","tag":"legend","types":["飞行"],"bst":580,"weak":["电","冰","岩石"],"imm":["地面"],"resCount":3,"four":[]},{"id":642,"name":"雷电云","region":"合众","tag":"legend","types":["电","飞行"],"bst":580,"weak":["冰","岩石"],"imm":["地面"],"resCount":5,"four":[]},{"id":643,"name":"莱希拉姆","region":"合众","tag":"legend","types":["龙","火"],"bst":680,"weak":["地面","岩石","龙"],"imm":[],"resCount":5,"four":[]},{"id":644,"name":"捷克罗姆","region":"合众","tag":"legend","types":["龙","电"],"bst":680,"weak":["冰","地面","龙","妖精"],"imm":[],"resCount":6,"four":[]},{"id":645,"name":"土地云","region":"合众","tag":"legend","types":["地面","飞行"],"bst":600,"weak":["水","冰"],"imm":["电","地面"],"resCount":3,"four":["冰"]},{"id":646,"name":"酋雷姆","region":"合众","tag":"legend","types":["龙","冰"],"bst":660,"weak":["格斗","岩石","龙","钢","妖精"],"imm":[],"resCount":3,"four":[]},{"id":647,"name":"凯路迪欧","region":"合众","tag":"myth","types":["水","格斗"],"bst":580,"weak":["草","电","飞行","超能力","妖精"],"imm":[],"resCount":7,"four":[]},{"id":648,"name":"美洛耶塔","region":"合众","tag":"myth","types":["一般","超能力"],"bst":600,"weak":["虫","恶"],"imm":["幽灵"],"resCount":1,"four":[]},{"id":649,"name":"盖诺赛克特","region":"合众","tag":"myth","types":["虫","钢"],"bst":600,"weak":["火"],"imm":["毒"],"resCount":8,"four":["火"]}],"rares":[{"id":3,"name":"妙蛙花","region":"关都","tag":"rare","types":["草","毒"],"bst":525,"weak":["火","冰","飞行","超能力"],"imm":[],"resCount":5,"four":[]},{"id":6,"name":"喷火龙","region":"关都","tag":"rare","types":["火","飞行"],"bst":534,"weak":["水","电","岩石"],"imm":["地面"],"resCount":6,"four":["岩石"]},{"id":9,"name":"水箭龟","region":"关都","tag":"rare","types":["水"],"bst":530,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":65,"name":"胡地","region":"关都","tag":"rare","types":["超能力"],"bst":500,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":94,"name":"耿鬼","region":"关都","tag":"rare","types":["幽灵","毒"],"bst":500,"weak":["地面","超能力","幽灵","恶"],"imm":["一般","格斗"],"resCount":4,"four":[]},{"id":130,"name":"暴鲤龙","region":"关都","tag":"rare","types":["水","飞行"],"bst":540,"weak":["电","岩石"],"imm":["地面"],"resCount":5,"four":["电"]},{"id":131,"name":"拉普拉斯","region":"关都","tag":"rare","types":["水","冰"],"bst":535,"weak":["草","电","格斗","岩石"],"imm":[],"resCount":2,"four":[]},{"id":143,"name":"卡比兽","region":"关都","tag":"rare","types":["一般"],"bst":540,"weak":["格斗"],"imm":["幽灵"],"resCount":0,"four":[]},{"id":149,"name":"快龙","region":"关都","tag":"rare","types":["龙","飞行"],"bst":600,"weak":["冰","岩石","龙","妖精"],"imm":["地面"],"resCount":5,"four":["冰"]},{"id":196,"name":"太阳伊布","region":"城都","tag":"rare","types":["超能力"],"bst":525,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":197,"name":"月亮伊布","region":"城都","tag":"rare","types":["恶"],"bst":525,"weak":["格斗","虫","妖精"],"imm":["超能力"],"resCount":2,"four":[]},{"id":208,"name":"大钢蛇","region":"城都","tag":"rare","types":["钢","地面"],"bst":510,"weak":["火","水","格斗","地面"],"imm":["电","毒"],"resCount":8,"four":[]},{"id":212,"name":"巨钳螳螂","region":"城都","tag":"rare","types":["虫","钢"],"bst":500,"weak":["火"],"imm":["毒"],"resCount":8,"four":["火"]},{"id":227,"name":"盔甲鸟","region":"城都","tag":"rare","types":["钢","飞行"],"bst":465,"weak":["火","电"],"imm":["毒","地面"],"resCount":8,"four":[]},{"id":230,"name":"刺龙王","region":"城都","tag":"rare","types":["水","龙"],"bst":540,"weak":["龙","妖精"],"imm":[],"resCount":3,"four":[]},{"id":242,"name":"幸福蛋","region":"城都","tag":"rare","types":["一般"],"bst":540,"weak":["格斗"],"imm":["幽灵"],"resCount":0,"four":[]},{"id":248,"name":"班基拉斯","region":"城都","tag":"rare","types":["岩石","恶"],"bst":600,"weak":["水","草","格斗","地面","虫","钢","妖精"],"imm":["超能力"],"resCount":6,"four":["格斗"]},{"id":254,"name":"蜥蜴王","region":"丰缘","tag":"rare","types":["草"],"bst":530,"weak":["火","冰","毒","飞行","虫"],"imm":[],"resCount":4,"four":[]},{"id":257,"name":"火焰鸡","region":"丰缘","tag":"rare","types":["火","格斗"],"bst":530,"weak":["水","地面","飞行","超能力"],"imm":[],"resCount":6,"four":[]},{"id":260,"name":"巨沼怪","region":"丰缘","tag":"rare","types":["水","地面"],"bst":535,"weak":["草"],"imm":["电"],"resCount":4,"four":["草"]},{"id":282,"name":"沙奈朵","region":"丰缘","tag":"rare","types":["超能力","妖精"],"bst":518,"weak":["毒","幽灵","钢"],"imm":["龙"],"resCount":2,"four":[]},{"id":306,"name":"波士可多拉","region":"丰缘","tag":"rare","types":["钢","岩石"],"bst":530,"weak":["水","格斗","地面"],"imm":["毒"],"resCount":8,"four":["格斗","地面"]},{"id":334,"name":"七夕青鸟","region":"丰缘","tag":"rare","types":["龙","飞行"],"bst":490,"weak":["冰","岩石","龙","妖精"],"imm":["地面"],"resCount":5,"four":["冰"]},{"id":350,"name":"美纳斯","region":"丰缘","tag":"rare","types":["水"],"bst":540,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":373,"name":"暴飞龙","region":"丰缘","tag":"rare","types":["龙","飞行"],"bst":600,"weak":["冰","岩石","龙","妖精"],"imm":["地面"],"resCount":5,"four":["冰"]},{"id":376,"name":"巨金怪","region":"丰缘","tag":"rare","types":["钢","超能力"],"bst":600,"weak":["火","地面","幽灵","恶"],"imm":["毒"],"resCount":9,"four":[]},{"id":389,"name":"土台龟","region":"神奥","tag":"rare","types":["草","地面"],"bst":525,"weak":["火","冰","飞行","虫"],"imm":["电"],"resCount":2,"four":["冰"]},{"id":392,"name":"烈焰猴","region":"神奥","tag":"rare","types":["火","格斗"],"bst":534,"weak":["水","地面","飞行","超能力"],"imm":[],"resCount":6,"four":[]},{"id":395,"name":"帝王拿波","region":"神奥","tag":"rare","types":["水","钢"],"bst":530,"weak":["电","格斗","地面"],"imm":["毒"],"resCount":10,"four":[]},{"id":442,"name":"花岩怪","region":"神奥","tag":"rare","types":["幽灵","恶"],"bst":485,"weak":["妖精"],"imm":["一般","格斗","超能力"],"resCount":1,"four":[]},{"id":445,"name":"烈咬陆鲨","region":"神奥","tag":"rare","types":["龙","地面"],"bst":600,"weak":["冰","龙","妖精"],"imm":["电"],"resCount":3,"four":["冰"]},{"id":448,"name":"路卡利欧","region":"神奥","tag":"rare","types":["格斗","钢"],"bst":525,"weak":["火","格斗","地面"],"imm":["毒"],"resCount":8,"four":[]},{"id":462,"name":"自爆磁怪","region":"神奥","tag":"rare","types":["电","钢"],"bst":535,"weak":["火","格斗","地面"],"imm":["毒"],"resCount":11,"four":["地面"]},{"id":468,"name":"波克基斯","region":"神奥","tag":"rare","types":["妖精","飞行"],"bst":545,"weak":["电","冰","毒","岩石","钢"],"imm":["地面","龙"],"resCount":4,"four":[]},{"id":472,"name":"天蝎王","region":"神奥","tag":"rare","types":["地面","飞行"],"bst":510,"weak":["水","冰"],"imm":["电","地面"],"resCount":3,"four":["冰"]},{"id":473,"name":"象牙猪","region":"神奥","tag":"rare","types":["冰","地面"],"bst":530,"weak":["火","水","草","格斗","钢"],"imm":["电"],"resCount":1,"four":[]},{"id":497,"name":"君主蛇","region":"合众","tag":"rare","types":["草"],"bst":528,"weak":["火","冰","毒","飞行","虫"],"imm":[],"resCount":4,"four":[]},{"id":500,"name":"炎武王","region":"合众","tag":"rare","types":["火","格斗"],"bst":528,"weak":["水","地面","飞行","超能力"],"imm":[],"resCount":6,"four":[]},{"id":503,"name":"大剑鬼","region":"合众","tag":"rare","types":["水"],"bst":528,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":530,"name":"龙头地鼠","region":"合众","tag":"rare","types":["地面","钢"],"bst":508,"weak":["火","水","格斗","地面"],"imm":["电","毒"],"resCount":8,"four":[]},{"id":534,"name":"修建老匠","region":"合众","tag":"rare","types":["格斗"],"bst":505,"weak":["飞行","超能力","妖精"],"imm":[],"resCount":3,"four":[]},{"id":547,"name":"风妖精","region":"合众","tag":"rare","types":["草","妖精"],"bst":480,"weak":["火","冰","毒","飞行","钢"],"imm":["龙"],"resCount":6,"four":["毒"]},{"id":571,"name":"索罗亚克","region":"合众","tag":"rare","types":["恶"],"bst":510,"weak":["格斗","虫","妖精"],"imm":["超能力"],"resCount":2,"four":[]},{"id":589,"name":"骑士蜗牛","region":"合众","tag":"rare","types":["虫","钢"],"bst":495,"weak":["火"],"imm":["毒"],"resCount":8,"four":["火"]},{"id":609,"name":"水晶灯火灵","region":"合众","tag":"rare","types":["幽灵","火"],"bst":520,"weak":["水","地面","岩石","幽灵","恶"],"imm":["一般","格斗"],"resCount":7,"four":[]},{"id":612,"name":"双斧战龙","region":"合众","tag":"rare","types":["龙"],"bst":540,"weak":["冰","龙","妖精"],"imm":[],"resCount":4,"four":[]},{"id":635,"name":"三首恶龙","region":"合众","tag":"rare","types":["恶","龙"],"bst":600,"weak":["冰","格斗","虫","龙","妖精"],"imm":["超能力"],"resCount":6,"four":["妖精"]},{"id":637,"name":"火神蛾","region":"合众","tag":"rare","types":["虫","火"],"bst":550,"weak":["水","飞行","岩石"],"imm":[],"resCount":6,"four":["岩石"]}],"dex":[[1,["草","毒"],318],[2,["草","毒"],405],[3,["草","毒"],525],[4,["火"],309],[5,["火"],405],[6,["火","飞行"],534],[7,["水"],314],[8,["水"],405],[9,["水"],530],[10,["虫"],195],[11,["虫"],205],[12,["虫","飞行"],395],[13,["虫","毒"],195],[14,["虫","毒"],205],[15,["虫","毒"],395],[16,["一般","飞行"],251],[17,["一般","飞行"],349],[18,["一般","飞行"],479],[19,["一般"],253],[20,["一般"],413],[21,["一般","飞行"],262],[22,["一般","飞行"],442],[23,["毒"],288],[24,["毒"],448],[25,["电"],320],[26,["电"],485],[27,["地面"],300],[28,["地面"],450],[29,["毒"],275],[30,["毒"],365],[31,["毒","地面"],505],[32,["毒"],273],[33,["毒"],365],[34,["毒","地面"],505],[35,["妖精"],323],[36,["妖精"],483],[37,["火"],299],[38,["火"],505],[39,["一般","妖精"],270],[40,["一般","妖精"],435],[41,["毒","飞行"],245],[42,["毒","飞行"],455],[43,["草","毒"],320],[44,["草","毒"],395],[45,["草","毒"],490],[46,["虫","草"],285],[47,["虫","草"],405],[48,["虫","毒"],305],[49,["虫","毒"],450],[50,["地面"],265],[51,["地面"],425],[52,["一般"],290],[53,["一般"],440],[54,["水"],320],[55,["水"],500],[56,["格斗"],305],[57,["格斗"],455],[58,["火"],350],[59,["火"],555],[60,["水"],300],[61,["水"],385],[62,["水","格斗"],510],[63,["超能力"],310],[64,["超能力"],400],[65,["超能力"],500],[66,["格斗"],305],[67,["格斗"],405],[68,["格斗"],505],[69,["草","毒"],300],[70,["草","毒"],390],[71,["草","毒"],490],[72,["水","毒"],335],[73,["水","毒"],515],[74,["岩石","地面"],300],[75,["岩石","地面"],390],[76,["岩石","地面"],495],[77,["火"],410],[78,["火"],500],[79,["水","超能力"],315],[80,["水","超能力"],490],[81,["电","钢"],325],[82,["电","钢"],465],[83,["一般","飞行"],377],[84,["一般","飞行"],310],[85,["一般","飞行"],470],[86,["水"],325],[87,["水","冰"],475],[88,["毒"],325],[89,["毒"],500],[90,["水"],305],[91,["水","冰"],525],[92,["幽灵","毒"],310],[93,["幽灵","毒"],405],[94,["幽灵","毒"],500],[95,["岩石","地面"],385],[96,["超能力"],328],[97,["超能力"],483],[98,["水"],325],[99,["水"],475],[100,["电"],330],[101,["电"],490],[102,["草","超能力"],325],[103,["草","超能力"],530],[104,["地面"],320],[105,["地面"],425],[106,["格斗"],455],[107,["格斗"],455],[108,["一般"],385],[109,["毒"],340],[110,["毒"],490],[111,["地面","岩石"],345],[112,["地面","岩石"],485],[113,["一般"],450],[114,["草"],435],[115,["一般"],490],[116,["水"],295],[117,["水"],440],[118,["水"],320],[119,["水"],450],[120,["水"],340],[121,["水","超能力"],520],[122,["超能力","妖精"],460],[123,["虫","飞行"],500],[124,["冰","超能力"],455],[125,["电"],490],[126,["火"],495],[127,["虫"],500],[128,["一般"],490],[129,["水"],200],[130,["水","飞行"],540],[131,["水","冰"],535],[132,["一般"],288],[133,["一般"],325],[134,["水"],525],[135,["电"],525],[136,["火"],525],[137,["一般"],395],[138,["岩石","水"],355],[139,["岩石","水"],495],[140,["岩石","水"],355],[141,["岩石","水"],495],[142,["岩石","飞行"],515],[143,["一般"],540],[144,["冰","飞行"],580],[145,["电","飞行"],580],[146,["火","飞行"],580],[147,["龙"],300],[148,["龙"],420],[149,["龙","飞行"],600],[150,["超能力"],680],[151,["超能力"],600],[152,["草"],318],[153,["草"],405],[154,["草"],525],[155,["火"],309],[156,["火"],405],[157,["火"],534],[158,["水"],314],[159,["水"],405],[160,["水"],530],[161,["一般"],215],[162,["一般"],415],[163,["一般","飞行"],262],[164,["一般","飞行"],452],[165,["虫","飞行"],265],[166,["虫","飞行"],390],[167,["虫","毒"],250],[168,["虫","毒"],400],[169,["毒","飞行"],535],[170,["水","电"],330],[171,["水","电"],460],[172,["电"],205],[173,["妖精"],218],[174,["一般","妖精"],210],[175,["妖精"],245],[176,["妖精","飞行"],405],[177,["超能力","飞行"],320],[178,["超能力","飞行"],470],[179,["电"],280],[180,["电"],365],[181,["电"],510],[182,["草"],490],[183,["水","妖精"],250],[184,["水","妖精"],420],[185,["岩石"],410],[186,["水"],500],[187,["草","飞行"],250],[188,["草","飞行"],340],[189,["草","飞行"],460],[190,["一般"],360],[191,["草"],180],[192,["草"],425],[193,["虫","飞行"],390],[194,["水","地面"],210],[195,["水","地面"],430],[196,["超能力"],525],[197,["恶"],525],[198,["恶","飞行"],405],[199,["水","超能力"],490],[200,["幽灵"],435],[201,["超能力"],336],[202,["超能力"],405],[203,["一般","超能力"],455],[204,["虫"],290],[205,["虫","钢"],465],[206,["一般"],415],[207,["地面","飞行"],430],[208,["钢","地面"],510],[209,["妖精"],300],[210,["妖精"],450],[211,["水","毒"],440],[212,["虫","钢"],500],[213,["虫","岩石"],505],[214,["虫","格斗"],500],[215,["恶","冰"],430],[216,["一般"],330],[217,["一般"],500],[218,["火"],250],[219,["火","岩石"],430],[220,["冰","地面"],250],[221,["冰","地面"],450],[222,["水","岩石"],410],[223,["水"],300],[224,["水"],480],[225,["冰","飞行"],330],[226,["水","飞行"],485],[227,["钢","飞行"],465],[228,["恶","火"],330],[229,["恶","火"],500],[230,["水","龙"],540],[231,["地面"],330],[232,["地面"],500],[233,["一般"],515],[234,["一般"],465],[235,["一般"],250],[236,["格斗"],210],[237,["格斗"],455],[238,["冰","超能力"],305],[239,["电"],360],[240,["火"],365],[241,["一般"],490],[242,["一般"],540],[243,["电"],580],[244,["火"],580],[245,["水"],580],[246,["岩石","地面"],300],[247,["岩石","地面"],410],[248,["岩石","恶"],600],[249,["超能力","飞行"],680],[250,["火","飞行"],680],[251,["超能力","草"],600],[252,["草"],310],[253,["草"],405],[254,["草"],530],[255,["火"],310],[256,["火","格斗"],405],[257,["火","格斗"],530],[258,["水"],310],[259,["水","地面"],405],[260,["水","地面"],535],[261,["恶"],220],[262,["恶"],420],[263,["一般"],240],[264,["一般"],420],[265,["虫"],195],[266,["虫"],205],[267,["虫","飞行"],395],[268,["虫"],205],[269,["虫","毒"],385],[270,["水","草"],220],[271,["水","草"],340],[272,["水","草"],480],[273,["草"],220],[274,["草","恶"],340],[275,["草","恶"],480],[276,["一般","飞行"],270],[277,["一般","飞行"],455],[278,["水","飞行"],270],[279,["水","飞行"],440],[280,["超能力","妖精"],198],[281,["超能力","妖精"],278],[282,["超能力","妖精"],518],[283,["虫","水"],269],[284,["虫","飞行"],454],[285,["草"],295],[286,["草","格斗"],460],[287,["一般"],280],[288,["一般"],440],[289,["一般"],670],[290,["虫","地面"],266],[291,["虫","飞行"],456],[292,["虫","幽灵"],236],[293,["一般"],240],[294,["一般"],360],[295,["一般"],490],[296,["格斗"],237],[297,["格斗"],474],[298,["一般","妖精"],190],[299,["岩石"],375],[300,["一般"],260],[301,["一般"],400],[302,["恶","幽灵"],380],[303,["钢","妖精"],380],[304,["钢","岩石"],330],[305,["钢","岩石"],430],[306,["钢","岩石"],530],[307,["格斗","超能力"],280],[308,["格斗","超能力"],410],[309,["电"],295],[310,["电"],475],[311,["电"],405],[312,["电"],405],[313,["虫"],430],[314,["虫"],430],[315,["草","毒"],400],[316,["毒"],302],[317,["毒"],467],[318,["水","恶"],305],[319,["水","恶"],460],[320,["水"],400],[321,["水"],500],[322,["火","地面"],305],[323,["火","地面"],460],[324,["火"],470],[325,["超能力"],330],[326,["超能力"],470],[327,["一般"],360],[328,["地面"],290],[329,["地面","龙"],340],[330,["地面","龙"],520],[331,["草"],335],[332,["草","恶"],475],[333,["一般","飞行"],310],[334,["龙","飞行"],490],[335,["一般"],458],[336,["毒"],458],[337,["岩石","超能力"],460],[338,["岩石","超能力"],460],[339,["水","地面"],288],[340,["水","地面"],468],[341,["水"],308],[342,["水","恶"],468],[343,["地面","超能力"],300],[344,["地面","超能力"],500],[345,["岩石","草"],355],[346,["岩石","草"],495],[347,["岩石","虫"],355],[348,["岩石","虫"],495],[349,["水"],200],[350,["水"],540],[351,["一般"],420],[352,["一般"],440],[353,["幽灵"],295],[354,["幽灵"],455],[355,["幽灵"],295],[356,["幽灵"],455],[357,["草","飞行"],460],[358,["超能力"],455],[359,["恶"],465],[360,["超能力"],260],[361,["冰"],300],[362,["冰"],480],[363,["冰","水"],290],[364,["冰","水"],410],[365,["冰","水"],530],[366,["水"],345],[367,["水"],485],[368,["水"],485],[369,["水","岩石"],485],[370,["水"],330],[371,["龙"],300],[372,["龙"],420],[373,["龙","飞行"],600],[374,["钢","超能力"],300],[375,["钢","超能力"],420],[376,["钢","超能力"],600],[377,["岩石"],580],[378,["冰"],580],[379,["钢"],580],[380,["龙","超能力"],600],[381,["龙","超能力"],600],[382,["水"],670],[383,["地面"],670],[384,["龙","飞行"],680],[385,["钢","超能力"],600],[386,["超能力"],600],[387,["草"],318],[388,["草"],405],[389,["草","地面"],525],[390,["火"],309],[391,["火","格斗"],405],[392,["火","格斗"],534],[393,["水"],314],[394,["水"],405],[395,["水","钢"],530],[396,["一般","飞行"],245],[397,["一般","飞行"],340],[398,["一般","飞行"],485],[399,["一般"],250],[400,["一般","水"],410],[401,["虫"],194],[402,["虫"],384],[403,["电"],263],[404,["电"],363],[405,["电"],523],[406,["草","毒"],280],[407,["草","毒"],515],[408,["岩石"],350],[409,["岩石"],495],[410,["岩石","钢"],350],[411,["岩石","钢"],495],[412,["虫"],224],[413,["虫","草"],424],[414,["虫","飞行"],424],[415,["虫","飞行"],244],[416,["虫","飞行"],474],[417,["电"],405],[418,["水"],330],[419,["水"],495],[420,["草"],275],[421,["草"],450],[422,["水"],325],[423,["水","地面"],475],[424,["一般"],482],[425,["幽灵","飞行"],348],[426,["幽灵","飞行"],498],[427,["一般"],350],[428,["一般"],480],[429,["幽灵"],495],[430,["恶","飞行"],505],[431,["一般"],310],[432,["一般"],452],[433,["超能力"],285],[434,["毒","恶"],329],[435,["毒","恶"],479],[436,["钢","超能力"],300],[437,["钢","超能力"],500],[438,["岩石"],290],[439,["超能力","妖精"],310],[440,["一般"],220],[441,["一般","飞行"],411],[442,["幽灵","恶"],485],[443,["龙","地面"],300],[444,["龙","地面"],410],[445,["龙","地面"],600],[446,["一般"],390],[447,["格斗"],285],[448,["格斗","钢"],525],[449,["地面"],330],[450,["地面"],525],[451,["毒","虫"],330],[452,["毒","恶"],500],[453,["毒","格斗"],300],[454,["毒","格斗"],490],[455,["草"],454],[456,["水"],330],[457,["水"],460],[458,["水","飞行"],345],[459,["草","冰"],334],[460,["草","冰"],494],[461,["恶","冰"],510],[462,["电","钢"],535],[463,["一般"],515],[464,["地面","岩石"],535],[465,["草"],535],[466,["电"],540],[467,["火"],540],[468,["妖精","飞行"],545],[469,["虫","飞行"],515],[470,["草"],525],[471,["冰"],525],[472,["地面","飞行"],510],[473,["冰","地面"],530],[474,["一般"],535],[475,["超能力","格斗"],518],[476,["岩石","钢"],525],[477,["幽灵"],525],[478,["冰","幽灵"],480],[479,["电","幽灵"],440],[480,["超能力"],580],[481,["超能力"],580],[482,["超能力"],580],[483,["钢","龙"],680],[484,["水","龙"],680],[485,["火","钢"],600],[486,["一般"],670],[487,["幽灵","龙"],680],[488,["超能力"],580],[489,["水"],480],[490,["水"],600],[491,["恶"],600],[492,["草"],600],[493,["一般"],720],[494,["超能力","火"],600],[495,["草"],308],[496,["草"],413],[497,["草"],528],[498,["火"],308],[499,["火","格斗"],418],[500,["火","格斗"],528],[501,["水"],308],[502,["水"],413],[503,["水"],528],[504,["一般"],255],[505,["一般"],420],[506,["一般"],275],[507,["一般"],370],[508,["一般"],500],[509,["恶"],281],[510,["恶"],446],[511,["草"],316],[512,["草"],498],[513,["火"],316],[514,["火"],498],[515,["水"],316],[516,["水"],498],[517,["超能力"],292],[518,["超能力"],487],[519,["一般","飞行"],264],[520,["一般","飞行"],358],[521,["一般","飞行"],488],[522,["电"],295],[523,["电"],497],[524,["岩石"],280],[525,["岩石"],390],[526,["岩石"],515],[527,["超能力","飞行"],323],[528,["超能力","飞行"],425],[529,["地面"],328],[530,["地面","钢"],508],[531,["一般"],445],[532,["格斗"],305],[533,["格斗"],405],[534,["格斗"],505],[535,["水"],294],[536,["水","地面"],384],[537,["水","地面"],509],[538,["格斗"],465],[539,["格斗"],465],[540,["虫","草"],310],[541,["虫","草"],380],[542,["虫","草"],500],[543,["虫","毒"],260],[544,["虫","毒"],360],[545,["虫","毒"],485],[546,["草","妖精"],280],[547,["草","妖精"],480],[548,["草"],280],[549,["草"],480],[550,["水"],460],[551,["地面","恶"],292],[552,["地面","恶"],351],[553,["地面","恶"],519],[554,["火"],315],[555,["火"],480],[556,["草"],461],[557,["虫","岩石"],325],[558,["虫","岩石"],485],[559,["恶","格斗"],348],[560,["恶","格斗"],488],[561,["超能力","飞行"],490],[562,["幽灵"],303],[563,["幽灵"],483],[564,["水","岩石"],355],[565,["水","岩石"],495],[566,["岩石","飞行"],401],[567,["岩石","飞行"],567],[568,["毒"],329],[569,["毒"],474],[570,["恶"],330],[571,["恶"],510],[572,["一般"],300],[573,["一般"],470],[574,["超能力"],290],[575,["超能力"],390],[576,["超能力"],490],[577,["超能力"],290],[578,["超能力"],370],[579,["超能力"],490],[580,["水","飞行"],305],[581,["水","飞行"],473],[582,["冰"],305],[583,["冰"],395],[584,["冰"],535],[585,["一般","草"],335],[586,["一般","草"],475],[587,["电","飞行"],428],[588,["虫"],315],[589,["虫","钢"],495],[590,["草","毒"],294],[591,["草","毒"],464],[592,["水","幽灵"],335],[593,["水","幽灵"],480],[594,["水"],470],[595,["虫","电"],319],[596,["虫","电"],472],[597,["草","钢"],305],[598,["草","钢"],489],[599,["钢"],300],[600,["钢"],440],[601,["钢"],520],[602,["电"],275],[603,["电"],405],[604,["电"],515],[605,["超能力"],335],[606,["超能力"],485],[607,["幽灵","火"],275],[608,["幽灵","火"],370],[609,["幽灵","火"],520],[610,["龙"],320],[611,["龙"],410],[612,["龙"],540],[613,["冰"],305],[614,["冰"],505],[615,["冰"],515],[616,["虫"],305],[617,["虫"],495],[618,["地面","电"],471],[619,["格斗"],350],[620,["格斗"],510],[621,["龙"],485],[622,["地面","幽灵"],303],[623,["地面","幽灵"],483],[624,["恶","钢"],340],[625,["恶","钢"],490],[626,["一般"],490],[627,["一般","飞行"],350],[628,["一般","飞行"],510],[629,["恶","飞行"],370],[630,["恶","飞行"],510],[631,["火"],484],[632,["虫","钢"],484],[633,["恶","龙"],300],[634,["恶","龙"],420],[635,["恶","龙"],600],[636,["虫","火"],360],[637,["虫","火"],550],[638,["钢","格斗"],580],[639,["岩石","格斗"],580],[640,["草","格斗"],580],[641,["飞行"],580],[642,["电","飞行"],580],[643,["龙","火"],680],[644,["龙","电"],680],[645,["地面","飞行"],600],[646,["龙","冰"],660],[647,["水","格斗"],580],[648,["一般","超能力"],600],[649,["虫","钢"],600]],"counts":{"legends":48,"rares":48,"legendOnly":35,"myth":13,"dex":649}};</script>
+<script id="data">window.D = {"ver":"1.3.0","regions":["关都","城都","丰缘","神奥","合众"],"types":["一般","火","水","草","电","冰","格斗","毒","地面","飞行","超能力","虫","岩石","幽灵","龙","恶","钢","妖精"],"colors":{"一般":"#A8A77A","火":"#EE8130","水":"#6390F0","草":"#7AC74C","电":"#F7D02C","冰":"#96D9D6","格斗":"#C22E28","毒":"#A33EA1","地面":"#E2BF65","飞行":"#A98FF3","超能力":"#F95587","虫":"#A6B91A","岩石":"#B6A136","幽灵":"#735797","龙":"#6F35FC","恶":"#705746","钢":"#B7B7CE","妖精":"#D685AD"},"fg":{"一般":"#1D1D1F","火":"#1D1D1F","水":"#1D1D1F","草":"#1D1D1F","电":"#1D1D1F","冰":"#1D1D1F","格斗":"#FFFFFF","毒":"#FFFFFF","地面":"#1D1D1F","飞行":"#1D1D1F","超能力":"#1D1D1F","虫":"#1D1D1F","岩石":"#1D1D1F","幽灵":"#FFFFFF","龙":"#FFFFFF","恶":"#FFFFFF","钢":"#1D1D1F","妖精":"#1D1D1F"},"deep":{"一般":"#6A694D","火":"#9B541F","水":"#4666AA","草":"#46712B","电":"#796616","冰":"#4B6C6B","格斗":"#C22E28","毒":"#A13D9F","地面":"#786536","飞行":"#6E5D9E","超能力":"#B13C60","虫":"#626D0F","岩石":"#746723","幽灵":"#735797","龙":"#6F35FC","恶":"#705746","钢":"#666673","妖精":"#8B5670"},"light":{"一般":"#A8A77A","火":"#EE8130","水":"#6692F0","草":"#7AC74C","电":"#F7D02C","冰":"#96D9D6","格斗":"#D97B78","毒":"#C17EC0","地面":"#E2BF65","飞行":"#A98FF3","超能力":"#F95C8C","虫":"#A6B91A","岩石":"#B6A136","幽灵":"#A08DB8","龙":"#A37EFD","恶":"#A29287","钢":"#B7B7CE","妖精":"#D685AD"},"chart":{"一般":{"岩石":0.5,"钢":0.5,"幽灵":0},"火":{"草":2,"冰":2,"虫":2,"钢":2,"火":0.5,"水":0.5,"岩石":0.5,"龙":0.5},"水":{"火":2,"地面":2,"岩石":2,"水":0.5,"草":0.5,"龙":0.5},"草":{"水":2,"地面":2,"岩石":2,"火":0.5,"草":0.5,"毒":0.5,"飞行":0.5,"虫":0.5,"龙":0.5,"钢":0.5},"电":{"水":2,"飞行":2,"电":0.5,"草":0.5,"龙":0.5,"地面":0},"冰":{"草":2,"地面":2,"飞行":2,"龙":2,"火":0.5,"水":0.5,"冰":0.5,"钢":0.5},"格斗":{"一般":2,"冰":2,"岩石":2,"恶":2,"钢":2,"毒":0.5,"飞行":0.5,"超能力":0.5,"虫":0.5,"妖精":0.5,"幽灵":0},"毒":{"草":2,"妖精":2,"毒":0.5,"地面":0.5,"岩石":0.5,"幽灵":0.5,"钢":0},"地面":{"火":2,"电":2,"毒":2,"岩石":2,"钢":2,"草":0.5,"虫":0.5,"飞行":0},"飞行":{"草":2,"格斗":2,"虫":2,"电":0.5,"岩石":0.5,"钢":0.5},"超能力":{"格斗":2,"毒":2,"超能力":0.5,"钢":0.5,"恶":0},"虫":{"草":2,"超能力":2,"恶":2,"火":0.5,"格斗":0.5,"毒":0.5,"飞行":0.5,"幽灵":0.5,"钢":0.5,"妖精":0.5},"岩石":{"火":2,"冰":2,"飞行":2,"虫":2,"格斗":0.5,"地面":0.5,"钢":0.5},"幽灵":{"超能力":2,"幽灵":2,"恶":0.5,"一般":0},"龙":{"龙":2,"钢":0.5,"妖精":0},"恶":{"超能力":2,"幽灵":2,"格斗":0.5,"恶":0.5,"妖精":0.5},"钢":{"冰":2,"岩石":2,"妖精":2,"火":0.5,"水":0.5,"电":0.5,"钢":0.5},"妖精":{"格斗":2,"龙":2,"恶":2,"火":0.5,"毒":0.5,"钢":0.5}},"profiles":{"一般":{"weak":["格斗"],"res":[],"imm":[]},"火":{"weak":["水","地面","岩石"],"res":["火","草","冰","虫","钢","妖精"],"imm":[]},"水":{"weak":["草","电"],"res":["火","水","冰","钢"],"imm":[]},"草":{"weak":["火","冰","毒","飞行","虫"],"res":["水","草","电","地面"],"imm":[]},"电":{"weak":["地面"],"res":["电","飞行","钢"],"imm":[]},"冰":{"weak":["火","格斗","岩石","钢"],"res":["冰"],"imm":[]},"格斗":{"weak":["飞行","超能力","妖精"],"res":["虫","岩石","恶"],"imm":[]},"毒":{"weak":["地面","超能力"],"res":["草","格斗","毒","虫","妖精"],"imm":[]},"地面":{"weak":["水","草","冰"],"res":["毒","岩石"],"imm":[]},"飞行":{"weak":["电","冰","岩石"],"res":["草","格斗","虫"],"imm":[]},"超能力":{"weak":["虫","幽灵","恶"],"res":["格斗","超能力"],"imm":[]},"虫":{"weak":["火","飞行","岩石"],"res":["草","格斗","地面"],"imm":[]},"岩石":{"weak":["水","草","格斗","地面","钢"],"res":["一般","火","毒","飞行"],"imm":[]},"幽灵":{"weak":["幽灵","恶"],"res":["毒","虫"],"imm":[]},"龙":{"weak":["冰","龙","妖精"],"res":["火","水","草","电"],"imm":[]},"恶":{"weak":["格斗","虫","妖精"],"res":["幽灵","恶"],"imm":[]},"钢":{"weak":["火","格斗","地面"],"res":["一般","草","冰","飞行","超能力","虫","岩石","龙","钢","妖精"],"imm":[]},"妖精":{"weak":["毒","钢"],"res":["格斗","虫","恶"],"imm":[]}},"combos":[{"a":"钢","b":"妖精","weak":["火","地面"],"imm":["毒","龙"],"res":["一般","草","冰","飞行","超能力","虫","岩石","恶","妖精"],"why":"妖精用抵抗吃掉钢最怕的格斗，钢用免疫挡下妖精怕的毒，再用抵抗吃掉妖精怕的钢；只剩火与地面两个弱点。","mons":["玛机雅娜","钥圈儿","苍响（剑／盾）"],"mult":{"一般":0.5,"火":2,"草":0.5,"冰":0.5,"毒":0,"地面":2,"飞行":0.5,"超能力":0.5,"虫":0.25,"岩石":0.5,"龙":0.0,"恶":0.5,"妖精":0.5}},{"a":"幽灵","b":"恶","weak":["妖精"],"imm":["一般","格斗","超能力"],"res":["毒"],"why":"恶把幽灵怕的幽灵、恶两招顶回 1 倍，幽灵让恶怕的格斗彻底免疫、怕的虫减半；整表只剩妖精一个弱点。","mons":["花岩怪","勾魂眼（含Mega）"],"mult":{"一般":0,"格斗":0,"毒":0.5,"超能力":0,"妖精":2}},{"a":"飞行","b":"钢","weak":["火","电"],"imm":["毒","地面"],"res":["一般","草","飞行","超能力","虫","龙","钢","妖精"],"why":"钢吃掉飞行怕的冰与岩石，飞行让钢怕的地面变成完全免疫；只剩火与电。","mons":["盔甲鸟","钢铠鸦","铁火辉夜"],"mult":{"一般":0.5,"火":2,"草":0.25,"电":2,"毒":0,"地面":0,"飞行":0.5,"超能力":0.5,"虫":0.25,"龙":0.5,"钢":0.5,"妖精":0.5}},{"a":"龙","b":"钢","weak":["格斗","地面"],"imm":["毒"],"res":["一般","水","草","电","飞行","超能力","虫","岩石","钢"],"why":"钢替龙挡下冰、龙、妖精三个弱点，龙替钢挡下火；只剩格斗与地面，还免疫毒。","mons":["帝牙卢卡","铝钢龙","铝钢桥龙"],"mult":{"一般":0.5,"水":0.5,"草":0.25,"电":0.5,"格斗":2,"毒":0,"地面":2,"飞行":0.5,"超能力":0.5,"虫":0.5,"岩石":0.5,"钢":0.5}},{"a":"一般","b":"幽灵","weak":["恶"],"imm":["一般","格斗","幽灵"],"res":["毒","虫"],"why":"幽灵让一般怕的格斗归零，一般让幽灵怕的幽灵归零；只留一个恶弱点，另免疫一般、格斗、幽灵。","mons":["洗翠索罗亚克","洗翠索罗亚"],"mult":{"一般":0,"格斗":0,"毒":0.5,"虫":0.5,"幽灵":0,"恶":2}},{"a":"毒","b":"恶","weak":["地面"],"imm":["超能力"],"res":["草","毒","幽灵","恶"],"why":"毒把恶怕的格斗、虫、妖精全部减半，恶把毒怕的超能力变成免疫；只剩地面。","mons":["龙王蝎","坦克臭鼬"],"mult":{"草":0.5,"毒":0.5,"地面":2,"超能力":0,"幽灵":0.5,"恶":0.5}},{"a":"幽灵","b":"妖精","weak":["幽灵","钢"],"imm":["一般","格斗","龙"],"res":["虫"],"why":"妖精把幽灵怕的恶、毒顶回 1 倍，幽灵让妖精怕的幽灵归零；只剩钢与幽灵，免疫一般、格斗、龙。","mons":["谜拟丘"],"mult":{"一般":0,"格斗":0.0,"虫":0.25,"幽灵":2,"龙":0,"钢":2}},{"a":"电","b":"飞行","weak":["冰","岩石"],"imm":["地面"],"res":["草","格斗","飞行","虫","钢"],"why":"飞行让电怕的地面变成免疫，电把飞行怕的电顶回 1 倍；只剩冰与岩石。","mons":["闪电鸟","雷电云","电飞鼠"],"mult":{"草":0.5,"冰":2,"格斗":0.5,"地面":0,"飞行":0.5,"虫":0.5,"岩石":2,"钢":0.5}},{"a":"一般","b":"妖精","weak":["毒","钢"],"imm":["幽灵","龙"],"res":["虫","恶"],"why":"妖精替一般挡下格斗并免疫龙，一般替妖精挡下幽灵；只剩毒与钢。","mons":["胖丁","胖可丁","露力丽"],"mult":{"毒":2,"虫":0.5,"幽灵":0,"龙":0,"恶":0.5,"钢":2}},{"a":"水","b":"龙","weak":["龙","妖精"],"imm":[],"res":["火","水","钢"],"why":"龙把水怕的草、电顶回 1 倍，水把龙怕的冰顶回 1 倍；只剩龙与妖精。","mons":["帕路奇亚","鳃鱼龙"],"mult":{"火":0.25,"水":0.25,"龙":2,"钢":0.5,"妖精":2}}],"legends":[{"id":144,"name":"急冻鸟","region":"关都","tag":"legend","types":["冰","飞行"],"bst":580,"weak":["火","电","岩石","钢"],"imm":["地面"],"resCount":2,"four":["岩石"]},{"id":145,"name":"闪电鸟","region":"关都","tag":"legend","types":["电","飞行"],"bst":580,"weak":["冰","岩石"],"imm":["地面"],"resCount":5,"four":[]},{"id":146,"name":"火焰鸟","region":"关都","tag":"legend","types":["火","飞行"],"bst":580,"weak":["水","电","岩石"],"imm":["地面"],"resCount":6,"four":["岩石"]},{"id":150,"name":"超梦","region":"关都","tag":"legend","types":["超能力"],"bst":680,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":151,"name":"梦幻","region":"关都","tag":"myth","types":["超能力"],"bst":600,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":243,"name":"雷公","region":"城都","tag":"legend","types":["电"],"bst":580,"weak":["地面"],"imm":[],"resCount":3,"four":[]},{"id":244,"name":"炎帝","region":"城都","tag":"legend","types":["火"],"bst":580,"weak":["水","地面","岩石"],"imm":[],"resCount":6,"four":[]},{"id":245,"name":"水君","region":"城都","tag":"legend","types":["水"],"bst":580,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":249,"name":"洛奇亚","region":"城都","tag":"legend","types":["超能力","飞行"],"bst":680,"weak":["电","冰","岩石","幽灵","恶"],"imm":["地面"],"resCount":3,"four":[]},{"id":250,"name":"凤王","region":"城都","tag":"legend","types":["火","飞行"],"bst":680,"weak":["水","电","岩石"],"imm":["地面"],"resCount":6,"four":["岩石"]},{"id":251,"name":"时拉比","region":"城都","tag":"myth","types":["超能力","草"],"bst":600,"weak":["火","冰","毒","飞行","虫","幽灵","恶"],"imm":[],"resCount":6,"four":["虫"]},{"id":377,"name":"雷吉洛克","region":"丰缘","tag":"legend","types":["岩石"],"bst":580,"weak":["水","草","格斗","地面","钢"],"imm":[],"resCount":4,"four":[]},{"id":378,"name":"雷吉艾斯","region":"丰缘","tag":"legend","types":["冰"],"bst":580,"weak":["火","格斗","岩石","钢"],"imm":[],"resCount":1,"four":[]},{"id":379,"name":"雷吉斯奇鲁","region":"丰缘","tag":"legend","types":["钢"],"bst":580,"weak":["火","格斗","地面"],"imm":["毒"],"resCount":10,"four":[]},{"id":380,"name":"拉帝亚斯","region":"丰缘","tag":"legend","types":["龙","超能力"],"bst":600,"weak":["冰","虫","幽灵","龙","恶","妖精"],"imm":[],"resCount":6,"four":[]},{"id":381,"name":"拉帝欧斯","region":"丰缘","tag":"legend","types":["龙","超能力"],"bst":600,"weak":["冰","虫","幽灵","龙","恶","妖精"],"imm":[],"resCount":6,"four":[]},{"id":382,"name":"盖欧卡","region":"丰缘","tag":"legend","types":["水"],"bst":670,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":383,"name":"固拉多","region":"丰缘","tag":"legend","types":["地面"],"bst":670,"weak":["水","草","冰"],"imm":["电"],"resCount":2,"four":[]},{"id":384,"name":"烈空坐","region":"丰缘","tag":"legend","types":["龙","飞行"],"bst":680,"weak":["冰","岩石","龙","妖精"],"imm":["地面"],"resCount":5,"four":["冰"]},{"id":385,"name":"基拉祈","region":"丰缘","tag":"myth","types":["钢","超能力"],"bst":600,"weak":["火","地面","幽灵","恶"],"imm":["毒"],"resCount":9,"four":[]},{"id":386,"name":"代欧奇希斯","region":"丰缘","tag":"myth","types":["超能力"],"bst":600,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":480,"name":"由克希","region":"神奥","tag":"legend","types":["超能力"],"bst":580,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":481,"name":"艾姆利多","region":"神奥","tag":"legend","types":["超能力"],"bst":580,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":482,"name":"亚克诺姆","region":"神奥","tag":"legend","types":["超能力"],"bst":580,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":483,"name":"帝牙卢卡","region":"神奥","tag":"legend","types":["钢","龙"],"bst":680,"weak":["格斗","地面"],"imm":["毒"],"resCount":9,"four":[]},{"id":484,"name":"帕路奇亚","region":"神奥","tag":"legend","types":["水","龙"],"bst":680,"weak":["龙","妖精"],"imm":[],"resCount":3,"four":[]},{"id":485,"name":"席多蓝恩","region":"神奥","tag":"legend","types":["火","钢"],"bst":600,"weak":["水","格斗","地面"],"imm":["毒"],"resCount":9,"four":["地面"]},{"id":486,"name":"雷吉奇卡斯","region":"神奥","tag":"legend","types":["一般"],"bst":670,"weak":["格斗"],"imm":["幽灵"],"resCount":0,"four":[]},{"id":487,"name":"骑拉帝纳","region":"神奥","tag":"legend","types":["幽灵","龙"],"bst":680,"weak":["冰","幽灵","龙","恶","妖精"],"imm":["一般","格斗"],"resCount":6,"four":[]},{"id":488,"name":"克雷色利亚","region":"神奥","tag":"legend","types":["超能力"],"bst":580,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":489,"name":"霏欧纳","region":"神奥","tag":"myth","types":["水"],"bst":480,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":490,"name":"玛纳霏","region":"神奥","tag":"myth","types":["水"],"bst":600,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":491,"name":"达克莱伊","region":"神奥","tag":"myth","types":["恶"],"bst":600,"weak":["格斗","虫","妖精"],"imm":["超能力"],"resCount":2,"four":[]},{"id":492,"name":"谢米","region":"神奥","tag":"myth","types":["草"],"bst":600,"weak":["火","冰","毒","飞行","虫"],"imm":[],"resCount":4,"four":[]},{"id":493,"name":"阿尔宙斯","region":"神奥","tag":"myth","types":["一般"],"bst":720,"weak":["格斗"],"imm":["幽灵"],"resCount":0,"four":[]},{"id":494,"name":"比克提尼","region":"合众","tag":"myth","types":["超能力","火"],"bst":600,"weak":["水","地面","岩石","幽灵","恶"],"imm":[],"resCount":7,"four":[]},{"id":638,"name":"勾帕路翁","region":"合众","tag":"legend","types":["钢","格斗"],"bst":580,"weak":["火","格斗","地面"],"imm":["毒"],"resCount":8,"four":[]},{"id":639,"name":"代拉基翁","region":"合众","tag":"legend","types":["岩石","格斗"],"bst":580,"weak":["水","草","格斗","地面","超能力","钢","妖精"],"imm":[],"resCount":6,"four":[]},{"id":640,"name":"毕力吉翁","region":"合众","tag":"legend","types":["草","格斗"],"bst":580,"weak":["火","冰","毒","飞行","超能力","妖精"],"imm":[],"resCount":6,"four":["飞行"]},{"id":641,"name":"龙卷云","region":"合众","tag":"legend","types":["飞行"],"bst":580,"weak":["电","冰","岩石"],"imm":["地面"],"resCount":3,"four":[]},{"id":642,"name":"雷电云","region":"合众","tag":"legend","types":["电","飞行"],"bst":580,"weak":["冰","岩石"],"imm":["地面"],"resCount":5,"four":[]},{"id":643,"name":"莱希拉姆","region":"合众","tag":"legend","types":["龙","火"],"bst":680,"weak":["地面","岩石","龙"],"imm":[],"resCount":5,"four":[]},{"id":644,"name":"捷克罗姆","region":"合众","tag":"legend","types":["龙","电"],"bst":680,"weak":["冰","地面","龙","妖精"],"imm":[],"resCount":6,"four":[]},{"id":645,"name":"土地云","region":"合众","tag":"legend","types":["地面","飞行"],"bst":600,"weak":["水","冰"],"imm":["电","地面"],"resCount":3,"four":["冰"]},{"id":646,"name":"酋雷姆","region":"合众","tag":"legend","types":["龙","冰"],"bst":660,"weak":["格斗","岩石","龙","钢","妖精"],"imm":[],"resCount":3,"four":[]},{"id":647,"name":"凯路迪欧","region":"合众","tag":"myth","types":["水","格斗"],"bst":580,"weak":["草","电","飞行","超能力","妖精"],"imm":[],"resCount":7,"four":[]},{"id":648,"name":"美洛耶塔","region":"合众","tag":"myth","types":["一般","超能力"],"bst":600,"weak":["虫","恶"],"imm":["幽灵"],"resCount":1,"four":[]},{"id":649,"name":"盖诺赛克特","region":"合众","tag":"myth","types":["虫","钢"],"bst":600,"weak":["火"],"imm":["毒"],"resCount":8,"four":["火"]}],"rares":[{"id":3,"name":"妙蛙花","region":"关都","tag":"rare","types":["草","毒"],"bst":525,"weak":["火","冰","飞行","超能力"],"imm":[],"resCount":5,"four":[]},{"id":6,"name":"喷火龙","region":"关都","tag":"rare","types":["火","飞行"],"bst":534,"weak":["水","电","岩石"],"imm":["地面"],"resCount":6,"four":["岩石"]},{"id":9,"name":"水箭龟","region":"关都","tag":"rare","types":["水"],"bst":530,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":65,"name":"胡地","region":"关都","tag":"rare","types":["超能力"],"bst":500,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":94,"name":"耿鬼","region":"关都","tag":"rare","types":["幽灵","毒"],"bst":500,"weak":["地面","超能力","幽灵","恶"],"imm":["一般","格斗"],"resCount":4,"four":[]},{"id":130,"name":"暴鲤龙","region":"关都","tag":"rare","types":["水","飞行"],"bst":540,"weak":["电","岩石"],"imm":["地面"],"resCount":5,"four":["电"]},{"id":131,"name":"拉普拉斯","region":"关都","tag":"rare","types":["水","冰"],"bst":535,"weak":["草","电","格斗","岩石"],"imm":[],"resCount":2,"four":[]},{"id":143,"name":"卡比兽","region":"关都","tag":"rare","types":["一般"],"bst":540,"weak":["格斗"],"imm":["幽灵"],"resCount":0,"four":[]},{"id":149,"name":"快龙","region":"关都","tag":"rare","types":["龙","飞行"],"bst":600,"weak":["冰","岩石","龙","妖精"],"imm":["地面"],"resCount":5,"four":["冰"]},{"id":196,"name":"太阳伊布","region":"城都","tag":"rare","types":["超能力"],"bst":525,"weak":["虫","幽灵","恶"],"imm":[],"resCount":2,"four":[]},{"id":197,"name":"月亮伊布","region":"城都","tag":"rare","types":["恶"],"bst":525,"weak":["格斗","虫","妖精"],"imm":["超能力"],"resCount":2,"four":[]},{"id":208,"name":"大钢蛇","region":"城都","tag":"rare","types":["钢","地面"],"bst":510,"weak":["火","水","格斗","地面"],"imm":["电","毒"],"resCount":8,"four":[]},{"id":212,"name":"巨钳螳螂","region":"城都","tag":"rare","types":["虫","钢"],"bst":500,"weak":["火"],"imm":["毒"],"resCount":8,"four":["火"]},{"id":227,"name":"盔甲鸟","region":"城都","tag":"rare","types":["钢","飞行"],"bst":465,"weak":["火","电"],"imm":["毒","地面"],"resCount":8,"four":[]},{"id":230,"name":"刺龙王","region":"城都","tag":"rare","types":["水","龙"],"bst":540,"weak":["龙","妖精"],"imm":[],"resCount":3,"four":[]},{"id":242,"name":"幸福蛋","region":"城都","tag":"rare","types":["一般"],"bst":540,"weak":["格斗"],"imm":["幽灵"],"resCount":0,"four":[]},{"id":248,"name":"班基拉斯","region":"城都","tag":"rare","types":["岩石","恶"],"bst":600,"weak":["水","草","格斗","地面","虫","钢","妖精"],"imm":["超能力"],"resCount":6,"four":["格斗"]},{"id":254,"name":"蜥蜴王","region":"丰缘","tag":"rare","types":["草"],"bst":530,"weak":["火","冰","毒","飞行","虫"],"imm":[],"resCount":4,"four":[]},{"id":257,"name":"火焰鸡","region":"丰缘","tag":"rare","types":["火","格斗"],"bst":530,"weak":["水","地面","飞行","超能力"],"imm":[],"resCount":6,"four":[]},{"id":260,"name":"巨沼怪","region":"丰缘","tag":"rare","types":["水","地面"],"bst":535,"weak":["草"],"imm":["电"],"resCount":4,"four":["草"]},{"id":282,"name":"沙奈朵","region":"丰缘","tag":"rare","types":["超能力","妖精"],"bst":518,"weak":["毒","幽灵","钢"],"imm":["龙"],"resCount":2,"four":[]},{"id":306,"name":"波士可多拉","region":"丰缘","tag":"rare","types":["钢","岩石"],"bst":530,"weak":["水","格斗","地面"],"imm":["毒"],"resCount":8,"four":["格斗","地面"]},{"id":334,"name":"七夕青鸟","region":"丰缘","tag":"rare","types":["龙","飞行"],"bst":490,"weak":["冰","岩石","龙","妖精"],"imm":["地面"],"resCount":5,"four":["冰"]},{"id":350,"name":"美纳斯","region":"丰缘","tag":"rare","types":["水"],"bst":540,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":373,"name":"暴飞龙","region":"丰缘","tag":"rare","types":["龙","飞行"],"bst":600,"weak":["冰","岩石","龙","妖精"],"imm":["地面"],"resCount":5,"four":["冰"]},{"id":376,"name":"巨金怪","region":"丰缘","tag":"rare","types":["钢","超能力"],"bst":600,"weak":["火","地面","幽灵","恶"],"imm":["毒"],"resCount":9,"four":[]},{"id":389,"name":"土台龟","region":"神奥","tag":"rare","types":["草","地面"],"bst":525,"weak":["火","冰","飞行","虫"],"imm":["电"],"resCount":2,"four":["冰"]},{"id":392,"name":"烈焰猴","region":"神奥","tag":"rare","types":["火","格斗"],"bst":534,"weak":["水","地面","飞行","超能力"],"imm":[],"resCount":6,"four":[]},{"id":395,"name":"帝王拿波","region":"神奥","tag":"rare","types":["水","钢"],"bst":530,"weak":["电","格斗","地面"],"imm":["毒"],"resCount":10,"four":[]},{"id":442,"name":"花岩怪","region":"神奥","tag":"rare","types":["幽灵","恶"],"bst":485,"weak":["妖精"],"imm":["一般","格斗","超能力"],"resCount":1,"four":[]},{"id":445,"name":"烈咬陆鲨","region":"神奥","tag":"rare","types":["龙","地面"],"bst":600,"weak":["冰","龙","妖精"],"imm":["电"],"resCount":3,"four":["冰"]},{"id":448,"name":"路卡利欧","region":"神奥","tag":"rare","types":["格斗","钢"],"bst":525,"weak":["火","格斗","地面"],"imm":["毒"],"resCount":8,"four":[]},{"id":462,"name":"自爆磁怪","region":"神奥","tag":"rare","types":["电","钢"],"bst":535,"weak":["火","格斗","地面"],"imm":["毒"],"resCount":11,"four":["地面"]},{"id":468,"name":"波克基斯","region":"神奥","tag":"rare","types":["妖精","飞行"],"bst":545,"weak":["电","冰","毒","岩石","钢"],"imm":["地面","龙"],"resCount":4,"four":[]},{"id":472,"name":"天蝎王","region":"神奥","tag":"rare","types":["地面","飞行"],"bst":510,"weak":["水","冰"],"imm":["电","地面"],"resCount":3,"four":["冰"]},{"id":473,"name":"象牙猪","region":"神奥","tag":"rare","types":["冰","地面"],"bst":530,"weak":["火","水","草","格斗","钢"],"imm":["电"],"resCount":1,"four":[]},{"id":497,"name":"君主蛇","region":"合众","tag":"rare","types":["草"],"bst":528,"weak":["火","冰","毒","飞行","虫"],"imm":[],"resCount":4,"four":[]},{"id":500,"name":"炎武王","region":"合众","tag":"rare","types":["火","格斗"],"bst":528,"weak":["水","地面","飞行","超能力"],"imm":[],"resCount":6,"four":[]},{"id":503,"name":"大剑鬼","region":"合众","tag":"rare","types":["水"],"bst":528,"weak":["草","电"],"imm":[],"resCount":4,"four":[]},{"id":530,"name":"龙头地鼠","region":"合众","tag":"rare","types":["地面","钢"],"bst":508,"weak":["火","水","格斗","地面"],"imm":["电","毒"],"resCount":8,"four":[]},{"id":534,"name":"修建老匠","region":"合众","tag":"rare","types":["格斗"],"bst":505,"weak":["飞行","超能力","妖精"],"imm":[],"resCount":3,"four":[]},{"id":547,"name":"风妖精","region":"合众","tag":"rare","types":["草","妖精"],"bst":480,"weak":["火","冰","毒","飞行","钢"],"imm":["龙"],"resCount":6,"four":["毒"]},{"id":571,"name":"索罗亚克","region":"合众","tag":"rare","types":["恶"],"bst":510,"weak":["格斗","虫","妖精"],"imm":["超能力"],"resCount":2,"four":[]},{"id":589,"name":"骑士蜗牛","region":"合众","tag":"rare","types":["虫","钢"],"bst":495,"weak":["火"],"imm":["毒"],"resCount":8,"four":["火"]},{"id":609,"name":"水晶灯火灵","region":"合众","tag":"rare","types":["幽灵","火"],"bst":520,"weak":["水","地面","岩石","幽灵","恶"],"imm":["一般","格斗"],"resCount":7,"four":[]},{"id":612,"name":"双斧战龙","region":"合众","tag":"rare","types":["龙"],"bst":540,"weak":["冰","龙","妖精"],"imm":[],"resCount":4,"four":[]},{"id":635,"name":"三首恶龙","region":"合众","tag":"rare","types":["恶","龙"],"bst":600,"weak":["冰","格斗","虫","龙","妖精"],"imm":["超能力"],"resCount":6,"four":["妖精"]},{"id":637,"name":"火神蛾","region":"合众","tag":"rare","types":["虫","火"],"bst":550,"weak":["水","飞行","岩石"],"imm":[],"resCount":6,"four":["岩石"]}],"dex":[[1,["草","毒"],318],[2,["草","毒"],405],[3,["草","毒"],525],[4,["火"],309],[5,["火"],405],[6,["火","飞行"],534],[7,["水"],314],[8,["水"],405],[9,["水"],530],[10,["虫"],195],[11,["虫"],205],[12,["虫","飞行"],395],[13,["虫","毒"],195],[14,["虫","毒"],205],[15,["虫","毒"],395],[16,["一般","飞行"],251],[17,["一般","飞行"],349],[18,["一般","飞行"],479],[19,["一般"],253],[20,["一般"],413],[21,["一般","飞行"],262],[22,["一般","飞行"],442],[23,["毒"],288],[24,["毒"],448],[25,["电"],320],[26,["电"],485],[27,["地面"],300],[28,["地面"],450],[29,["毒"],275],[30,["毒"],365],[31,["毒","地面"],505],[32,["毒"],273],[33,["毒"],365],[34,["毒","地面"],505],[35,["妖精"],323],[36,["妖精"],483],[37,["火"],299],[38,["火"],505],[39,["一般","妖精"],270],[40,["一般","妖精"],435],[41,["毒","飞行"],245],[42,["毒","飞行"],455],[43,["草","毒"],320],[44,["草","毒"],395],[45,["草","毒"],490],[46,["虫","草"],285],[47,["虫","草"],405],[48,["虫","毒"],305],[49,["虫","毒"],450],[50,["地面"],265],[51,["地面"],425],[52,["一般"],290],[53,["一般"],440],[54,["水"],320],[55,["水"],500],[56,["格斗"],305],[57,["格斗"],455],[58,["火"],350],[59,["火"],555],[60,["水"],300],[61,["水"],385],[62,["水","格斗"],510],[63,["超能力"],310],[64,["超能力"],400],[65,["超能力"],500],[66,["格斗"],305],[67,["格斗"],405],[68,["格斗"],505],[69,["草","毒"],300],[70,["草","毒"],390],[71,["草","毒"],490],[72,["水","毒"],335],[73,["水","毒"],515],[74,["岩石","地面"],300],[75,["岩石","地面"],390],[76,["岩石","地面"],495],[77,["火"],410],[78,["火"],500],[79,["水","超能力"],315],[80,["水","超能力"],490],[81,["电","钢"],325],[82,["电","钢"],465],[83,["一般","飞行"],377],[84,["一般","飞行"],310],[85,["一般","飞行"],470],[86,["水"],325],[87,["水","冰"],475],[88,["毒"],325],[89,["毒"],500],[90,["水"],305],[91,["水","冰"],525],[92,["幽灵","毒"],310],[93,["幽灵","毒"],405],[94,["幽灵","毒"],500],[95,["岩石","地面"],385],[96,["超能力"],328],[97,["超能力"],483],[98,["水"],325],[99,["水"],475],[100,["电"],330],[101,["电"],490],[102,["草","超能力"],325],[103,["草","超能力"],530],[104,["地面"],320],[105,["地面"],425],[106,["格斗"],455],[107,["格斗"],455],[108,["一般"],385],[109,["毒"],340],[110,["毒"],490],[111,["地面","岩石"],345],[112,["地面","岩石"],485],[113,["一般"],450],[114,["草"],435],[115,["一般"],490],[116,["水"],295],[117,["水"],440],[118,["水"],320],[119,["水"],450],[120,["水"],340],[121,["水","超能力"],520],[122,["超能力","妖精"],460],[123,["虫","飞行"],500],[124,["冰","超能力"],455],[125,["电"],490],[126,["火"],495],[127,["虫"],500],[128,["一般"],490],[129,["水"],200],[130,["水","飞行"],540],[131,["水","冰"],535],[132,["一般"],288],[133,["一般"],325],[134,["水"],525],[135,["电"],525],[136,["火"],525],[137,["一般"],395],[138,["岩石","水"],355],[139,["岩石","水"],495],[140,["岩石","水"],355],[141,["岩石","水"],495],[142,["岩石","飞行"],515],[143,["一般"],540],[144,["冰","飞行"],580],[145,["电","飞行"],580],[146,["火","飞行"],580],[147,["龙"],300],[148,["龙"],420],[149,["龙","飞行"],600],[150,["超能力"],680],[151,["超能力"],600],[152,["草"],318],[153,["草"],405],[154,["草"],525],[155,["火"],309],[156,["火"],405],[157,["火"],534],[158,["水"],314],[159,["水"],405],[160,["水"],530],[161,["一般"],215],[162,["一般"],415],[163,["一般","飞行"],262],[164,["一般","飞行"],452],[165,["虫","飞行"],265],[166,["虫","飞行"],390],[167,["虫","毒"],250],[168,["虫","毒"],400],[169,["毒","飞行"],535],[170,["水","电"],330],[171,["水","电"],460],[172,["电"],205],[173,["妖精"],218],[174,["一般","妖精"],210],[175,["妖精"],245],[176,["妖精","飞行"],405],[177,["超能力","飞行"],320],[178,["超能力","飞行"],470],[179,["电"],280],[180,["电"],365],[181,["电"],510],[182,["草"],490],[183,["水","妖精"],250],[184,["水","妖精"],420],[185,["岩石"],410],[186,["水"],500],[187,["草","飞行"],250],[188,["草","飞行"],340],[189,["草","飞行"],460],[190,["一般"],360],[191,["草"],180],[192,["草"],425],[193,["虫","飞行"],390],[194,["水","地面"],210],[195,["水","地面"],430],[196,["超能力"],525],[197,["恶"],525],[198,["恶","飞行"],405],[199,["水","超能力"],490],[200,["幽灵"],435],[201,["超能力"],336],[202,["超能力"],405],[203,["一般","超能力"],455],[204,["虫"],290],[205,["虫","钢"],465],[206,["一般"],415],[207,["地面","飞行"],430],[208,["钢","地面"],510],[209,["妖精"],300],[210,["妖精"],450],[211,["水","毒"],440],[212,["虫","钢"],500],[213,["虫","岩石"],505],[214,["虫","格斗"],500],[215,["恶","冰"],430],[216,["一般"],330],[217,["一般"],500],[218,["火"],250],[219,["火","岩石"],430],[220,["冰","地面"],250],[221,["冰","地面"],450],[222,["水","岩石"],410],[223,["水"],300],[224,["水"],480],[225,["冰","飞行"],330],[226,["水","飞行"],485],[227,["钢","飞行"],465],[228,["恶","火"],330],[229,["恶","火"],500],[230,["水","龙"],540],[231,["地面"],330],[232,["地面"],500],[233,["一般"],515],[234,["一般"],465],[235,["一般"],250],[236,["格斗"],210],[237,["格斗"],455],[238,["冰","超能力"],305],[239,["电"],360],[240,["火"],365],[241,["一般"],490],[242,["一般"],540],[243,["电"],580],[244,["火"],580],[245,["水"],580],[246,["岩石","地面"],300],[247,["岩石","地面"],410],[248,["岩石","恶"],600],[249,["超能力","飞行"],680],[250,["火","飞行"],680],[251,["超能力","草"],600],[252,["草"],310],[253,["草"],405],[254,["草"],530],[255,["火"],310],[256,["火","格斗"],405],[257,["火","格斗"],530],[258,["水"],310],[259,["水","地面"],405],[260,["水","地面"],535],[261,["恶"],220],[262,["恶"],420],[263,["一般"],240],[264,["一般"],420],[265,["虫"],195],[266,["虫"],205],[267,["虫","飞行"],395],[268,["虫"],205],[269,["虫","毒"],385],[270,["水","草"],220],[271,["水","草"],340],[272,["水","草"],480],[273,["草"],220],[274,["草","恶"],340],[275,["草","恶"],480],[276,["一般","飞行"],270],[277,["一般","飞行"],455],[278,["水","飞行"],270],[279,["水","飞行"],440],[280,["超能力","妖精"],198],[281,["超能力","妖精"],278],[282,["超能力","妖精"],518],[283,["虫","水"],269],[284,["虫","飞行"],454],[285,["草"],295],[286,["草","格斗"],460],[287,["一般"],280],[288,["一般"],440],[289,["一般"],670],[290,["虫","地面"],266],[291,["虫","飞行"],456],[292,["虫","幽灵"],236],[293,["一般"],240],[294,["一般"],360],[295,["一般"],490],[296,["格斗"],237],[297,["格斗"],474],[298,["一般","妖精"],190],[299,["岩石"],375],[300,["一般"],260],[301,["一般"],400],[302,["恶","幽灵"],380],[303,["钢","妖精"],380],[304,["钢","岩石"],330],[305,["钢","岩石"],430],[306,["钢","岩石"],530],[307,["格斗","超能力"],280],[308,["格斗","超能力"],410],[309,["电"],295],[310,["电"],475],[311,["电"],405],[312,["电"],405],[313,["虫"],430],[314,["虫"],430],[315,["草","毒"],400],[316,["毒"],302],[317,["毒"],467],[318,["水","恶"],305],[319,["水","恶"],460],[320,["水"],400],[321,["水"],500],[322,["火","地面"],305],[323,["火","地面"],460],[324,["火"],470],[325,["超能力"],330],[326,["超能力"],470],[327,["一般"],360],[328,["地面"],290],[329,["地面","龙"],340],[330,["地面","龙"],520],[331,["草"],335],[332,["草","恶"],475],[333,["一般","飞行"],310],[334,["龙","飞行"],490],[335,["一般"],458],[336,["毒"],458],[337,["岩石","超能力"],460],[338,["岩石","超能力"],460],[339,["水","地面"],288],[340,["水","地面"],468],[341,["水"],308],[342,["水","恶"],468],[343,["地面","超能力"],300],[344,["地面","超能力"],500],[345,["岩石","草"],355],[346,["岩石","草"],495],[347,["岩石","虫"],355],[348,["岩石","虫"],495],[349,["水"],200],[350,["水"],540],[351,["一般"],420],[352,["一般"],440],[353,["幽灵"],295],[354,["幽灵"],455],[355,["幽灵"],295],[356,["幽灵"],455],[357,["草","飞行"],460],[358,["超能力"],455],[359,["恶"],465],[360,["超能力"],260],[361,["冰"],300],[362,["冰"],480],[363,["冰","水"],290],[364,["冰","水"],410],[365,["冰","水"],530],[366,["水"],345],[367,["水"],485],[368,["水"],485],[369,["水","岩石"],485],[370,["水"],330],[371,["龙"],300],[372,["龙"],420],[373,["龙","飞行"],600],[374,["钢","超能力"],300],[375,["钢","超能力"],420],[376,["钢","超能力"],600],[377,["岩石"],580],[378,["冰"],580],[379,["钢"],580],[380,["龙","超能力"],600],[381,["龙","超能力"],600],[382,["水"],670],[383,["地面"],670],[384,["龙","飞行"],680],[385,["钢","超能力"],600],[386,["超能力"],600],[387,["草"],318],[388,["草"],405],[389,["草","地面"],525],[390,["火"],309],[391,["火","格斗"],405],[392,["火","格斗"],534],[393,["水"],314],[394,["水"],405],[395,["水","钢"],530],[396,["一般","飞行"],245],[397,["一般","飞行"],340],[398,["一般","飞行"],485],[399,["一般"],250],[400,["一般","水"],410],[401,["虫"],194],[402,["虫"],384],[403,["电"],263],[404,["电"],363],[405,["电"],523],[406,["草","毒"],280],[407,["草","毒"],515],[408,["岩石"],350],[409,["岩石"],495],[410,["岩石","钢"],350],[411,["岩石","钢"],495],[412,["虫"],224],[413,["虫","草"],424],[414,["虫","飞行"],424],[415,["虫","飞行"],244],[416,["虫","飞行"],474],[417,["电"],405],[418,["水"],330],[419,["水"],495],[420,["草"],275],[421,["草"],450],[422,["水"],325],[423,["水","地面"],475],[424,["一般"],482],[425,["幽灵","飞行"],348],[426,["幽灵","飞行"],498],[427,["一般"],350],[428,["一般"],480],[429,["幽灵"],495],[430,["恶","飞行"],505],[431,["一般"],310],[432,["一般"],452],[433,["超能力"],285],[434,["毒","恶"],329],[435,["毒","恶"],479],[436,["钢","超能力"],300],[437,["钢","超能力"],500],[438,["岩石"],290],[439,["超能力","妖精"],310],[440,["一般"],220],[441,["一般","飞行"],411],[442,["幽灵","恶"],485],[443,["龙","地面"],300],[444,["龙","地面"],410],[445,["龙","地面"],600],[446,["一般"],390],[447,["格斗"],285],[448,["格斗","钢"],525],[449,["地面"],330],[450,["地面"],525],[451,["毒","虫"],330],[452,["毒","恶"],500],[453,["毒","格斗"],300],[454,["毒","格斗"],490],[455,["草"],454],[456,["水"],330],[457,["水"],460],[458,["水","飞行"],345],[459,["草","冰"],334],[460,["草","冰"],494],[461,["恶","冰"],510],[462,["电","钢"],535],[463,["一般"],515],[464,["地面","岩石"],535],[465,["草"],535],[466,["电"],540],[467,["火"],540],[468,["妖精","飞行"],545],[469,["虫","飞行"],515],[470,["草"],525],[471,["冰"],525],[472,["地面","飞行"],510],[473,["冰","地面"],530],[474,["一般"],535],[475,["超能力","格斗"],518],[476,["岩石","钢"],525],[477,["幽灵"],525],[478,["冰","幽灵"],480],[479,["电","幽灵"],440],[480,["超能力"],580],[481,["超能力"],580],[482,["超能力"],580],[483,["钢","龙"],680],[484,["水","龙"],680],[485,["火","钢"],600],[486,["一般"],670],[487,["幽灵","龙"],680],[488,["超能力"],580],[489,["水"],480],[490,["水"],600],[491,["恶"],600],[492,["草"],600],[493,["一般"],720],[494,["超能力","火"],600],[495,["草"],308],[496,["草"],413],[497,["草"],528],[498,["火"],308],[499,["火","格斗"],418],[500,["火","格斗"],528],[501,["水"],308],[502,["水"],413],[503,["水"],528],[504,["一般"],255],[505,["一般"],420],[506,["一般"],275],[507,["一般"],370],[508,["一般"],500],[509,["恶"],281],[510,["恶"],446],[511,["草"],316],[512,["草"],498],[513,["火"],316],[514,["火"],498],[515,["水"],316],[516,["水"],498],[517,["超能力"],292],[518,["超能力"],487],[519,["一般","飞行"],264],[520,["一般","飞行"],358],[521,["一般","飞行"],488],[522,["电"],295],[523,["电"],497],[524,["岩石"],280],[525,["岩石"],390],[526,["岩石"],515],[527,["超能力","飞行"],323],[528,["超能力","飞行"],425],[529,["地面"],328],[530,["地面","钢"],508],[531,["一般"],445],[532,["格斗"],305],[533,["格斗"],405],[534,["格斗"],505],[535,["水"],294],[536,["水","地面"],384],[537,["水","地面"],509],[538,["格斗"],465],[539,["格斗"],465],[540,["虫","草"],310],[541,["虫","草"],380],[542,["虫","草"],500],[543,["虫","毒"],260],[544,["虫","毒"],360],[545,["虫","毒"],485],[546,["草","妖精"],280],[547,["草","妖精"],480],[548,["草"],280],[549,["草"],480],[550,["水"],460],[551,["地面","恶"],292],[552,["地面","恶"],351],[553,["地面","恶"],519],[554,["火"],315],[555,["火"],480],[556,["草"],461],[557,["虫","岩石"],325],[558,["虫","岩石"],485],[559,["恶","格斗"],348],[560,["恶","格斗"],488],[561,["超能力","飞行"],490],[562,["幽灵"],303],[563,["幽灵"],483],[564,["水","岩石"],355],[565,["水","岩石"],495],[566,["岩石","飞行"],401],[567,["岩石","飞行"],567],[568,["毒"],329],[569,["毒"],474],[570,["恶"],330],[571,["恶"],510],[572,["一般"],300],[573,["一般"],470],[574,["超能力"],290],[575,["超能力"],390],[576,["超能力"],490],[577,["超能力"],290],[578,["超能力"],370],[579,["超能力"],490],[580,["水","飞行"],305],[581,["水","飞行"],473],[582,["冰"],305],[583,["冰"],395],[584,["冰"],535],[585,["一般","草"],335],[586,["一般","草"],475],[587,["电","飞行"],428],[588,["虫"],315],[589,["虫","钢"],495],[590,["草","毒"],294],[591,["草","毒"],464],[592,["水","幽灵"],335],[593,["水","幽灵"],480],[594,["水"],470],[595,["虫","电"],319],[596,["虫","电"],472],[597,["草","钢"],305],[598,["草","钢"],489],[599,["钢"],300],[600,["钢"],440],[601,["钢"],520],[602,["电"],275],[603,["电"],405],[604,["电"],515],[605,["超能力"],335],[606,["超能力"],485],[607,["幽灵","火"],275],[608,["幽灵","火"],370],[609,["幽灵","火"],520],[610,["龙"],320],[611,["龙"],410],[612,["龙"],540],[613,["冰"],305],[614,["冰"],505],[615,["冰"],515],[616,["虫"],305],[617,["虫"],495],[618,["地面","电"],471],[619,["格斗"],350],[620,["格斗"],510],[621,["龙"],485],[622,["地面","幽灵"],303],[623,["地面","幽灵"],483],[624,["恶","钢"],340],[625,["恶","钢"],490],[626,["一般"],490],[627,["一般","飞行"],350],[628,["一般","飞行"],510],[629,["恶","飞行"],370],[630,["恶","飞行"],510],[631,["火"],484],[632,["虫","钢"],484],[633,["恶","龙"],300],[634,["恶","龙"],420],[635,["恶","龙"],600],[636,["虫","火"],360],[637,["虫","火"],550],[638,["钢","格斗"],580],[639,["岩石","格斗"],580],[640,["草","格斗"],580],[641,["飞行"],580],[642,["电","飞行"],580],[643,["龙","火"],680],[644,["龙","电"],680],[645,["地面","飞行"],600],[646,["龙","冰"],660],[647,["水","格斗"],580],[648,["一般","超能力"],600],[649,["虫","钢"],600]],"counts":{"legends":48,"rares":48,"legendOnly":35,"myth":13,"dex":649}};</script>
 <script>
 (function () {
   var D = window.D;
@@ -1106,6 +1311,212 @@
   if (window.innerWidth >= 900) {
     elMatrix.classList.add('open');
     elMAct.textContent = '收起';
+  }
+})();
+</script>
+<script id="builds-data">window.G = {
+  rare:{groups:[
+    {name:"伪传说",en:"Pseudo-legendary",color:"#5E5CE6",ink:"#4338CA",inkDark:"#A5A3FF",desc:"600 种族值的准神。稳定顶一个输出位，属性组合和招式池都不挑队友，是零氪最先成型的一批。",list:[
+      ["巨金怪",["钢","超能力"],79],["烈咬陆鲨",["龙","地面"],78],["班基拉斯",["岩石","恶"],70],
+      ["三首恶龙",["恶","龙"],65],["暴飞龙",["龙","飞行"],64],["快龙",["龙","飞行"],61]
+    ]},
+    {name:"顶级稀有",en:"Top 10 Rare",color:"#0A84FF",ink:"#0B5FCC",inkDark:"#6FB6FF",desc:"同分按名次。宝石与传说都不占这 5 个名额，这一档就是你队伍的第二梯队。",list:[
+      ["请假王",["一般"],92],["暴鲤龙",["水","飞行"],78],["帝牙海狮",["冰","水"],74],
+      ["象牙猪",["冰","地面"],71],["超甲狂犀",["地面","岩石"],68],["大力鳄",["水"],67],
+      ["炎武王",["火","格斗"],66],["拉普拉斯",["水","冰"],66],["水晶灯火灵",["幽灵","火"],65],
+      ["冰伊布",["冰"],64]
+    ]},
+    {name:"高性价比",en:"Best Value",color:"#30B0C7",ink:"#0B6A7C",inkDark:"#5AC8E8",desc:"分不算高，但好抓、好养、属性正好补缺口——地下探险里经常比高分怪更好用。",list:[
+      ["头巾混混",["恶","格斗"],61],["骑士蜗牛",["虫","钢"],60],["坦克臭鼬",["毒","恶"],53],
+      ["泥偶巨人",["地面","幽灵"],52],["白海狮",["水","冰"],51],["达摩狒狒",["火"],51],
+      ["雪妖女",["冰","幽灵"],49],["布鲁皇",["妖精"],48],["铁掌力士",["格斗"],48],
+      ["海兔兽",["水","地面"],48]
+    ]}
+  ]},
+  gem:{tiers:[
+    {k:"S",name:"最强宝石收益",en:"Best gem sinks",color:"#FF453A",ink:"#C81E14",inkDark:"#FF6961",list:[
+      ["焰白酋雷姆",["龙","冰"]],["帝牙卢卡",["钢","龙"]],["莱希拉姆",["龙","火"]],
+      ["暗黑酋雷姆",["龙","冰"]],["盖欧卡",["水"]],["凤王",["火","飞行"]],["帕路奇亚",["水","龙"]]
+    ]},
+    {k:"A",name:"优秀",en:"Great",color:"#FF9F0A",ink:"#9C5200",inkDark:"#FFB340",list:[
+      ["骑拉帝纳",["幽灵","龙"],"起源形态"],["捷克罗姆",["龙","电"]],["骑拉帝纳",["幽灵","龙"]],
+      ["雷吉奇卡斯",["一般"]],["阿尔宙斯",["冰"],"冰石板"],["固拉多",["地面"]],["炎帝",["火"]],
+      ["阿尔宙斯",["恶"],"恶石板"],["酋雷姆",["龙","冰"]]
+    ]},
+    {k:"B",name:"良好",en:"Good",color:"#FFD426",ink:"#7A5B00",inkDark:"#FFD426",list:[
+      ["阿尔宙斯",["钢"],"钢石板"],["阿尔宙斯",["幽灵"],"幽灵石板"],["阿尔宙斯",["水"],"水滴石板"],
+      ["阿尔宙斯",["龙"],"龙之石板"],["阿尔宙斯",["电"],"雷电石板"],["阿尔宙斯",["虫"],"昆虫石板"],
+      ["阿尔宙斯",["地面"],"大地石板"],["阿尔宙斯",["超能力"],"心灵石板"],["阿尔宙斯",["草"],"碧绿石板"],
+      ["阿尔宙斯",["飞行"],"蓝天石板"],["阿尔宙斯",["岩石"],"石头石板"],["阿尔宙斯",["火"],"火球石板"],
+      ["盖诺赛克特",["虫","钢"],"冰冻卡带"],["盖诺赛克特",["虫","钢"],"火焰卡带"],
+      ["盖诺赛克特",["虫","钢"],"无卡带"],["盖诺赛克特",["虫","钢"],"闪电卡带"],
+      ["烈空坐",["龙","飞行"]],["席多蓝恩",["火","钢"]],["洛奇亚",["超能力","飞行"]],
+      ["凯路迪欧",["水","格斗"]],["土地云",["地面","飞行"],"灵兽形态"],["土地云",["地面","飞行"],"化身形态"],
+      ["水君",["水"]],["比克提尼",["超能力","火"]],["超梦",["超能力"]]
+    ]},
+    {k:"C",name:"看情况",en:"Situational",color:"#30D158",ink:"#12703A",inkDark:"#5BE38B",list:[
+      ["盖诺赛克特",["虫","钢"],"水流卡带"],["阿尔宙斯",["格斗"],"拳头石板"],["基拉祈",["钢","超能力"]],
+      ["雷吉艾斯",["冰"]],["火焰鸟",["火","飞行"]],["闪电鸟",["电","飞行"]],["代拉基翁",["岩石","格斗"]],
+      ["阿尔宙斯",["一般"],"神奇石板"],["急冻鸟",["冰","飞行"]],["阿尔宙斯",["毒"],"剧毒石板"],
+      ["美洛耶塔",["一般","格斗"],"舞步形态"],["雷电云",["电","飞行"],"灵兽形态"],["雷吉洛克",["岩石"]]
+    ]},
+    {k:"D",name:"低价值",en:"Low value",color:"#64D2FF",ink:"#0B6A7C",inkDark:"#6FD6FF",list:[
+      ["拉帝欧斯",["龙","超能力"]],["雷电云",["电","飞行"]],["雷公",["电"]],["时拉比",["超能力","草"]],
+      ["拉帝亚斯",["龙","超能力"]],["毕力吉翁",["草","格斗"]],["雷吉斯奇鲁",["钢"]],["达克莱伊",["恶"]],
+      ["梦幻",["超能力"]],["玛纳霏",["水"]],["勾帕路翁",["钢","格斗"]],["谢米",["草"]],
+      ["龙卷云",["飞行"]],["美洛耶塔",["一般","超能力"]],["克雷色利亚",["超能力"]],
+      ["谢米",["草","飞行"],"天空形态"],["龙卷云",["飞行"],"灵兽形态"],["艾姆利多",["超能力"]]
+    ]},
+    {k:"F",name:"跳过",en:"Skip",color:"#BF8BD8",ink:"#6B3F8A",inkDark:"#C9A0E8",list:[
+      ["亚克诺姆",["超能力"]],["代欧奇希斯",["超能力"],"防御形态"],["代欧奇希斯",["超能力"],"速度形态"],
+      ["代欧奇希斯",["超能力"],"普通形态"],["由克希",["超能力"]],["霏欧纳",["水"]],
+      ["代欧奇希斯",["超能力"],"攻击形态"]
+    ]}
+  ]},
+  under:{themes:[
+    {k:"flooded",name:"水淹",en:"Flooded",color:"#6390F0",ink:"#0B5FCC",inkDark:"#6FB6FF",foe:["水","草","电"],
+      all:[["焰白酋雷姆",["龙","冰"],null,113],["帝牙卢卡",["钢","龙"],null,109],["莱希拉姆",["龙","火"],null,107],["阿尔宙斯",["毒"],"剧毒石板",105],["骑拉帝纳",["幽灵","龙"],"起源形态",104],["雷吉奇卡斯",["一般"],null,104],["盖诺赛克特",["虫","钢"],"火焰卡带",104],["捷克罗姆",["龙","电"],null,103]],
+      non:[["请假王",["一般"],null,101],["坚果哑铃",["草","钢"],null,100],["妙蛙花",["草","毒"],null,100],["霸王花",["草","毒"],null,100],["暴飞龙",["龙","飞行"],null,99],["烈咬陆鲨",["龙","地面"],null,99],["败露球菇",["草","毒"],null,99],["快龙",["龙","飞行"],null,99]]},
+    {k:"volcanic",name:"火山",en:"Volcanic",color:"#EE8130",ink:"#9C3A00",inkDark:"#FFA66B",foe:["火","岩石","地面"],
+      all:[["盖欧卡",["水"],null,111],["阿尔宙斯",["水"],"水滴石板",109],["帕路奇亚",["水","龙"],null,108],["固拉多",["地面"],null,104],["骑拉帝纳",["幽灵","龙"],null,103],["凯路迪欧",["水","格斗"],null,102],["水君",["水"],null,102],["焰白酋雷姆",["龙","冰"],null,102]],
+      non:[["烈咬陆鲨",["龙","地面"],null,100],["请假王",["一般"],null,100],["帝牙海狮",["冰","水"],null,99],["水伊布",["水"],null,99],["刺龙王",["水","龙"],null,99],["大力鳄",["水"],null,98],["美纳斯",["水"],null,98],["水箭龟",["水"],null,98]]},
+    {k:"crystal",name:"水晶",en:"Crystal",color:"#96D9D6",ink:"#0B6A7C",inkDark:"#7FE0DC",foe:["冰","超能力","钢"],
+      all:[["雷吉奇卡斯",["一般"],null,105],["骑拉帝纳",["幽灵","龙"],null,105],["莱希拉姆",["龙","火"],null,104],["帝牙卢卡",["钢","龙"],null,104],["阿尔宙斯",["幽灵"],"妖怪石板",104],["帕路奇亚",["水","龙"],null,104],["固拉多",["地面"],null,104],["盖欧卡",["水"],null,103]],
+      non:[["请假王",["一般"],null,102],["巨金怪",["钢","超能力"],null,100],["水晶灯火灵",["幽灵","火"],null,98],["风速狗",["火"],null,98],["火神蛾",["虫","火"],null,98],["卡比兽",["一般"],null,98],["达摩狒狒",["火"],null,98],["艾路雷朵",["超能力","格斗"],null,98]]},
+    {k:"shadowy",name:"幽暗",en:"Shadowy",color:"#735797",ink:"#5B3E86",inkDark:"#B79BE8",foe:["幽灵","恶","毒"],
+      all:[["焰白酋雷姆",["龙","冰"],null,111],["帝牙卢卡",["钢","龙"],null,106],["阿尔宙斯",["钢"],"钢铁石板",106],["捷克罗姆",["龙","电"],null,105],["莱希拉姆",["龙","火"],null,104],["请假王",["一般"],null,103],["凤王",["火","飞行"],null,102],["固拉多",["地面"],null,102]],
+      non:[["请假王",["一般"],null,103],["达摩狒狒",["火"],null,100],["风速狗",["火"],null,100],["班基拉斯",["岩石","恶"],null,100],["炎武王",["火","格斗"],null,99],["三首恶龙",["恶","龙"],null,99],["暴鲤龙",["水","飞行"],null,98],["勇士雄鹰",["一般","飞行"],null,98]]},
+    {k:"ancient",name:"古迹",en:"Ancient",color:"#B6A136",ink:"#6F5A0C",inkDark:"#E0C060",foe:["龙","格斗"],
+      all:[["洛奇亚",["超能力","飞行"],null,105],["阿尔宙斯",["一般"],"神奇石板",105],["凤王",["火","飞行"],null,105],["土地云",["地面","飞行"],"灵兽形态",104],["烈空坐",["龙","飞行"],null,103],["超梦",["超能力"],null,103],["骑拉帝纳",["幽灵","龙"],null,103],["固拉多",["地面"],null,102]],
+      non:[["暴鲤龙",["水","飞行"],null,101],["烈咬陆鲨",["龙","地面"],null,100],["暴飞龙",["龙","飞行"],null,100],["梦梦蚀",["超能力"],null,99],["喷火龙",["火","飞行"],null,99],["快龙",["龙","飞行"],null,99],["呆壳兽",["水","超能力"],null,99],["请假王",["一般"],null,98]]},
+    {k:"tunnels",name:"隧道",en:"Tunnels",color:"#A8A77A",ink:"#4A4A3A",inkDark:"#CFCFB4",foe:["一般","虫","飞行"],
+      all:[["焰白酋雷姆",["龙","冰"],null,118],["捷克罗姆",["龙","电"],null,107],["雷吉奇卡斯",["一般"],null,106],["骑拉帝纳",["幽灵","龙"],"起源形态",106],["帝牙卢卡",["钢","龙"],null,106],["阿尔宙斯",["岩石"],"岩石石板",105],["闪电鸟",["电","飞行"],null,105],["盖欧卡",["水"],null,104]],
+      non:[["自爆磁怪",["电","钢"],null,103],["请假王",["一般"],null,102],["超甲狂犀",["地面","岩石"],null,101],["庞岩怪",["岩石"],null,101],["太古盔甲",["岩石","虫"],null,100],["战槌龙",["岩石"],null,100],["电龙",["电"],null,100],["冰伊布",["冰"],null,100]]}
+  ]}
+};</script>
+<script>
+(function () {
+  var D = window.D, G = window.G;
+  var C = D.colors, DP = D.deep, LT = D.light;
+  var host = {
+    rare: document.getElementById('bdRare'),
+    gem: document.getElementById('bdGem'),
+    under: document.getElementById('bdUnder')
+  };
+  if (!G || !host.rare) return;
+  var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark() { return !!(mql && mql.matches); }
+  function rgba(hex, a) {
+    var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  }
+  function accent(o) {
+    return '--ac:' + o.color + ';--acs:' + rgba(o.color, isDark() ? .22 : .13) + ';--acd:' + (isDark() ? o.inkDark : o.ink);
+  }
+  function tp(t) {
+    return '<span class="tp-s" style="--tint:' + (isDark() ? rgba(C[t], .30) : rgba(C[t], .13)) +
+      ';--tc:' + DP[t] + ';--tcd:' + LT[t] + ';--cr:' + rgba(C[t], .40) + '">' + t + '</span>';
+  }
+  function variant(v) { return v ? '<span class="gm-v">' + v + '</span>' : ''; }
+
+  /* ---------- 01 稀有养成 ---------- */
+  function renderRare() {
+    var s = '<p class="bd-read">pts 是原榜的综合投资分：精英传说战（EL）、精英联盟（LG）、地下探险（UG）三条场景加权后的结果，同分按名次。条形按本组最高分归一，<b>前三名</b>加描边。</p>';
+    G.rare.groups.forEach(function (g, gi) {
+      var max = g.list.reduce(function (m, x) { return Math.max(m, x[2]); }, 0);
+      s += '<div class="g-group" style="' + accent(g) + '">';
+      s += '<div class="g-h"><span class="idx">0' + (gi + 1) + '</span><span class="bar"></span><h3>' + g.name +
+        '</h3><span class="en">' + g.en + '</span><span class="n">' + g.list.length + ' 只</span></div>';
+      s += '<p class="g-d">' + g.desc + '</p><div class="g-grid">';
+      g.list.forEach(function (x, i) {
+        s += '<article class="rc' + (i < 3 ? ' top' : '') + '">' +
+          '<div class="rc-top"><span class="rc-rk">' + (i + 1) + '</span>' +
+          '<div class="rc-id"><div class="rc-nm">' + x[0] + '</div><div class="rc-tp">' + x[1].map(tp).join('') + '</div></div>' +
+          '<div class="rc-pt"><b>' + x[2] + '</b><i>pts</i></div></div>' +
+          '<div class="rc-bar"><i style="width:' + Math.max(8, Math.round(x[2] / max * 100)) + '%"></i></div></article>';
+      });
+      s += '</div></div>';
+    });
+    host.rare.innerHTML = s;
+  }
+
+  /* ---------- 02 传说宝石 ---------- */
+  function renderGem() {
+    var s = '<p class="bd-read">S–F 是原榜分级：把每只传说单独拉到 <b>★5</b>（每星 ×1.15，★5 合计 ×2.01），放进当前最优的 ★0 队伍重跑同一批种子，再取三条场景的平均。名字后面的小字是形态／石板／卡带，右侧标签是它<b>能吃到宝石的属性</b>：阿尔宙斯每块石板、盖诺赛克特每个卡带都算独立个体。</p>';
+    s += '<div class="gem-wrap">';
+    G.gem.tiers.forEach(function (t) {
+      s += '<div class="tier" style="--tc:' + t.color + ';--tcd:' + (isDark() ? t.inkDark : t.ink) +
+        ';--tws:' + rgba(t.color, isDark() ? .10 : .05) + '">';
+      s += '<div class="tier-rail"><span class="tl">' + t.k + '</span><span class="tn">' + t.name +
+        '</span><span class="tc-n">' + t.list.length + ' 只</span></div>';
+      s += '<div class="tier-body"><div class="gem-grid">';
+      t.list.forEach(function (x) {
+        s += '<div class="gm"><div class="gm-nm">' + x[0] + variant(x[2]) + '</div><div class="gm-tp">' + x[1].map(tp).join('') + '</div></div>';
+      });
+      s += '</div></div></div>';
+    });
+    s += '</div>';
+    host.gem.innerHTML = s;
+  }
+
+  /* ---------- 03 地下探险 ---------- */
+  var ICON = {
+    flooded: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4c3.3 3.7 5.6 6.4 5.6 9.2a5.6 5.6 0 0 1-11.2 0c0-2.8 2.3-5.5 5.6-9.2z"/></svg>',
+    volcanic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 19.6h17.2"/><path d="M7.4 19.6 12 6.4l4.6 13.2"/><path d="M10.1 12.4h3.8"/></svg>',
+    crystal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 19 9.2 12 21.4 5 9.2z"/><path d="M5 9.2h14"/></svg>',
+    shadowy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.4A8.3 8.3 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6z"/></svg>',
+    ancient: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 9.4 12 4l8.6 5.4"/><path d="M5.8 19.4V9.8M10.1 19.4V9.8M13.9 19.4V9.8M18.2 19.4V9.8"/><path d="M3.4 19.4h17.2"/></svg>',
+    tunnels: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-8a8 8 0 0 1 16 0v8"/><path d="M9 20v-7.6a3 3 0 0 1 6 0V20"/></svg>'
+  };
+  function rowHTML(x, i) {
+    return '<div class="ur' + (i === 0 ? ' t1' : '') + '"><span class="ur-rk">' + (i + 1) + '</span>' +
+      '<span class="ur-nm">' + x[0] + '</span>' + (x[2] ? '<span class="ur-var">' + x[2] + '</span>' : '') +
+      '<span class="ur-tp">' + x[1].map(tp).join('') + '</span>' +
+      '<b class="ur-v' + (i === 0 ? ' best' : '') + '">' + x[3] + '<i>层</i></b></div>';
+  }
+  function renderUnder() {
+    var s = '<p class="bd-read">6 种主题只改<b>野生对手的属性</b>，其余规则不变；数字是从第 1 层出发、Rank 0 三人队平均能到达的层数。每 10 层有强度翻倍的守卫，派遣同属性没有加成，优先克制＋耐打。</p>';
+    s += '<div class="ug-grid">';
+    G.under.themes.forEach(function (t) {
+      s += '<article class="ug" style="' + accent(t) + '">';
+      s += '<div class="ug-h"><span class="ug-ic">' + ICON[t.k] + '</span><div>' +
+        '<div class="ug-nm">' + t.name + '<i>' + t.en + '</i></div>' +
+        '<div class="ug-foe"><span class="foe-lab">敌方属性</span>' + t.foe.map(tp).join('') + '</div></div></div>';
+      s += '<div class="ug-body">';
+      s += '<div><div class="ug-lab">综合榜<em>前 8</em></div>' + t.all.map(rowHTML).join('') + '</div>';
+      s += '<div><div class="ug-lab">排除传说与幻兽<em>前 8</em></div>' + t.non.map(rowHTML).join('') + '</div>';
+      s += '</div></article>';
+    });
+    s += '</div>';
+    host.under.innerHTML = s;
+  }
+
+  /* ---------- 页签 ---------- */
+  var tabs = [].slice.call(document.querySelectorAll('.bd-tab'));
+  function show(k) {
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-bd') === k;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['rare', 'gem', 'under'].forEach(function (x) { host[x].hidden = (x !== k); });
+  }
+  var tabBar = document.querySelector('.bd-tabs');
+  if (tabBar) {
+    tabBar.addEventListener('click', function (e) {
+      var b = e.target.closest('.bd-tab');
+      if (!b) return;
+      show(b.getAttribute('data-bd'));
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e2) {} }
+    });
+  }
+
+  function renderAll() { renderRare(); renderGem(); renderUnder(); }
+  renderAll();
+  if (mql) {
+    var onChange = function () { renderAll(); };
+    if (mql.addEventListener) mql.addEventListener('change', onChange);
+    else if (mql.addListener) mql.addListener(onChange);
   }
 })();
 </script>
